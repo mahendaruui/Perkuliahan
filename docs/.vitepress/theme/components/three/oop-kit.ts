@@ -27,13 +27,15 @@ function txt(
   color = PALETTE.ink,
   align: CanvasTextAlign = 'left',
   mono = false,
+  maxW?: number,
 ) {
   c.save()
   c.fillStyle = color
   c.font = `${weight} ${size}px ${mono ? '"JetBrains Mono", monospace' : '"Plus Jakarta Sans", sans-serif'}`
   c.textAlign = align
   c.textBaseline = 'middle'
-  c.fillText(text, x, y)
+  if (maxW && maxW > 0) c.fillText(text, x, y, maxW)
+  else c.fillText(text, x, y)
   c.restore()
 }
 
@@ -122,16 +124,16 @@ function classCard(
   c.stroke()
 
   if (opts.stereotype) {
-    txt(c, opts.stereotype, x + w / 2, y + 10, 8.2, 700, opts.headerText ?? PALETTE.ink2, 'center', true)
-    txt(c, opts.title, x + w / 2, y + 23.5, 10.5, 800, opts.headerText ?? PALETTE.ink, 'center', true)
+    txt(c, opts.stereotype, x + w / 2, y + 10, 8.2, 700, opts.headerText ?? PALETTE.ink2, 'center', true, w - 16)
+    txt(c, opts.title, x + w / 2, y + 23.5, 10.5, 800, opts.headerText ?? PALETTE.ink, 'center', true, w - 14)
   } else {
-    txt(c, opts.title, x + w / 2, y + 12.5, 10.2, 800, opts.headerText ?? PALETTE.ink, 'center', true)
+    txt(c, opts.title, x + w / 2, y + 12.5, 10.2, 800, opts.headerText ?? PALETTE.ink, 'center', true, w - 14)
   }
 
   const bodyTop = y + headH + 11
   const rowStep = Math.min(15, (h - headH - 12) / Math.max(1, opts.lines.length))
   opts.lines.forEach((ln, idx) => {
-    txt(c, ln, x + 9, bodyTop + idx * rowStep, 9.2, 600, PALETTE.ink2, 'left', true)
+    txt(c, ln, x + 9, bodyTop + idx * rowStep, 9.2, 600, PALETTE.ink2, 'left', true, w - 18)
   })
   c.restore()
 }
@@ -589,6 +591,419 @@ function drawOcpNotif(c: CanvasRenderingContext2D, t: number, x: number, y: numb
   c.restore()
 }
 
+
+/* ------------------------------------------------------------------ */
+/* Minggu 10 — Exception Handling & Robust Error Flow                  */
+/* ------------------------------------------------------------------ */
+
+function diamondShape(c: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: number, fill = '#f6e6c9') {
+  c.save()
+  c.beginPath()
+  c.moveTo(cx, cy - h / 2)
+  c.lineTo(cx + w / 2, cy)
+  c.lineTo(cx, cy + h / 2)
+  c.lineTo(cx - w / 2, cy)
+  c.closePath()
+  c.fillStyle = fill
+  c.fill()
+  c.strokeStyle = PALETTE.ink
+  c.lineWidth = 1.35
+  c.stroke()
+  c.restore()
+}
+
+function drawP10FailFast(c: CanvasRenderingContext2D, t: number, x: number, y: number, w: number, h: number, intro: number) {
+  cardFrame(c, x, y, w, h, 'Fail-Fast vs Silent Failure', 'Exception Handling PHP 8+')
+  const p = easeOut(intro)
+  const cx = x + w / 2
+  const topY = y + 40
+  const aw = Math.min(340, w - 70)
+  const colW = Math.min(330, (w - 74) / 2)
+  const py = topY + 72
+  const ph = Math.max(120, h - 132)
+
+  c.save()
+  c.globalAlpha = p
+  classCard(c, cx - aw / 2, topY, aw, 42, {
+    stereotype: 'anomali',
+    title: 'Aturan bisnis dilanggar',
+    headerBg: '#f6e6c9',
+    lines: [],
+  })
+  arrow(c, cx - aw * 0.22, topY + 42, x + 26 + colW / 2, py, { dashed: true })
+  arrow(c, cx + aw * 0.22, topY + 42, x + w - 26 - colW / 2, py, { dashed: true })
+
+  classCard(c, x + 26, py, colW, ph, {
+    stereotype: 'anti-pattern',
+    title: 'Silent Failure',
+    headerBg: '#fee2e2',
+    lines: ['return false / -1', 'pemanggil lupa cek', 'data korup lanjut', 'bug tersembunyi', 'audit & refund mahal'],
+  })
+  classCard(c, x + w - 26 - colW, py, colW, ph, {
+    stereotype: 'PHP 8+',
+    title: 'Fail-Fast',
+    headerBg: '#dff0de',
+    lines: ['throw new Exception', 'wajib ditangani', 'transaksi dibatalkan', 'gagal terlihat & aman', 'log + request id'],
+    active: true,
+  })
+  txt(c, 'Status code bisa diabaikan; exception memaksa keputusan.', cx, y + h - 16, 9.2, 700, PALETTE.ink2, 'center')
+  c.restore()
+}
+
+function drawP10Hierarchy(c: CanvasRenderingContext2D, t: number, x: number, y: number, w: number, h: number, intro: number) {
+  cardFrame(c, x, y, w, h, 'Pohon Throwable PHP 7+', 'Satu payung')
+  const p = easeOut(intro)
+  const cx = x + w / 2
+  const topW = Math.min(240, w * 0.4)
+  const childW = Math.min(300, (w - 80) / 2)
+  const childY = y + 116
+  const childH = 72
+  const errX = x + 30
+  const excX = x + w - 30 - childW
+  const rtY = childY + childH + 26
+
+  c.save()
+  c.globalAlpha = p
+  classCard(c, cx - topW / 2, y + 40, topW, 42, {
+    stereotype: 'interface',
+    title: 'Throwable',
+    headerBg: '#dbeafe',
+    lines: [],
+  })
+  arrow(c, cx, y + 82, errX + childW / 2, childY, { label: 'Error' })
+  arrow(c, cx, y + 82, excX + childW / 2, childY, { label: 'Exception' })
+
+  classCard(c, errX, childY, childW, childH, {
+    stereotype: 'engine fatal',
+    title: 'Error',
+    headerBg: '#fee2e2',
+    lines: ['TypeError · ValueError', 'DivisionByZeroError'],
+  })
+  classCard(c, excX, childY, childW, childH, {
+    stereotype: 'kondisi aplikasi',
+    title: 'Exception',
+    headerBg: '#dff0de',
+    lines: ['LogicException', 'RuntimeException'],
+  })
+
+  const rtW = Math.min(280, childW - 20)
+  classCard(c, excX + 20, rtY, rtW, 52, {
+    title: 'RuntimeException',
+    headerBg: '#f6e6c9',
+    lines: ['SaldoTidakCukupException'],
+    active: true,
+  })
+  arrow(c, excX + childW / 2, childY + childH, excX + 20 + rtW / 2, rtY, { dashed: true })
+
+  txt(c, 'Error = fatal engine · Exception = kondisi aplikasi', cx, y + h - 16, 9.2, 700, PALETTE.ink2, 'center')
+  c.restore()
+}
+
+function drawP10Flow(c: CanvasRenderingContext2D, t: number, x: number, y: number, w: number, h: number, intro: number) {
+  cardFrame(c, x, y, w, h, 'try — catch — finally', 'Cleanup pasti jalan')
+  const p = easeOut(intro)
+  const cx = x + w / 2
+  const cardW = Math.min(230, w * 0.28)
+  const cardH = 64
+  const topY = y + 46
+  const dW = 112
+  const dH = 58
+  const dcx = cx
+  const dcy = topY + cardH / 2
+  const catchW = Math.min(240, w * 0.30)
+  const botY = y + h - 104
+  const finW = Math.min(260, w * 0.32)
+  const resW = Math.min(230, w * 0.28)
+
+  c.save()
+  c.globalAlpha = p
+  classCard(c, x + 26, topY, cardW, cardH, {
+    stereotype: 'coba',
+    title: 'try { ... }',
+    headerBg: '#dbeafe',
+    lines: ['$akun->tarik(1.5jt)'],
+  })
+  diamondShape(c, dcx, dcy, dW, dH)
+  txt(c, 'throw?', dcx, dcy, 9.8, 800, PALETTE.ink, 'center', true)
+  classCard(c, x + w - 26 - catchW, topY, catchW, cardH, {
+    stereotype: 'tangkap',
+    title: 'catch (SaldoTidakCukupException)',
+    headerBg: '#fee2e2',
+    lines: ['$e->getMessage()'],
+  })
+  classCard(c, x + 26, botY, finW, 56, {
+    stereotype: 'selalu',
+    title: 'finally',
+    headerBg: '#f6e6c9',
+    lines: ['tutup koneksi / file'],
+  })
+  classCard(c, x + w - 26 - resW, botY, resW, 56, {
+    stereotype: 'response',
+    title: '422 / 500',
+    headerBg: '#dff0de',
+    lines: ['pesan aman + log'],
+  })
+
+  arrow(c, x + 26 + cardW, topY + cardH / 2, dcx - dW / 2, dcy, { label: 'try' })
+  arrow(c, dcx + dW / 2, dcy, x + w - 26 - catchW, topY + cardH / 2, { label: 'ya', active: true })
+  arrow(c, dcx, dcy + dH / 2, x + 26 + finW / 2, botY, { label: 'tidak', dashed: true })
+  arrow(c, x + w - 26 - catchW / 2, topY + cardH, x + w - 26 - resW / 2, botY, { label: 'lanjut' })
+  arrow(c, x + 26 + finW, botY + 28, x + w - 26 - resW, botY + 28, { label: 'cleanup', dashed: true })
+  c.restore()
+}
+
+function drawP10Order(c: CanvasRenderingContext2D, t: number, x: number, y: number, w: number, h: number, intro: number) {
+  cardFrame(c, x, y, w, h, 'Urutan catch: spesifik → generik', 'Multi-catch PHP 8')
+  const p = easeOut(intro)
+  const colW = Math.min(360, (w - 74) / 2)
+  const leftX = x + 26
+  const rightX = x + w - 26 - colW
+  const startY = y + 62
+  const rowH = 38
+  const gap = 7
+  const left = [
+    'catch (SaldoTidakCukupException)',
+    'catch (InvalidArgumentException | DomainException)',
+    'catch (Exception $e)',
+    'catch (Throwable $e)',
+  ]
+  const right = [
+    'catch (Throwable $e)',
+    'catch (Exception $e)',
+    'catch (InvalidArgumentException $e)',
+    'catch (SaldoTidakCukupException)',
+  ]
+
+  c.save()
+  c.globalAlpha = p
+  txt(c, 'BENAR', leftX + colW / 2, y + 44, 9.2, 800, '#2f6f45', 'center', true)
+  txt(c, 'SALAH — dead code', rightX + colW / 2, y + 44, 9.2, 800, '#a13b2d', 'center', true)
+
+  left.forEach((line, i) => {
+    const by = startY + i * (rowH + gap)
+    classCard(c, leftX, by, colW, rowH, {
+      title: line,
+      headerBg: i === 0 ? '#dff0de' : '#f2f6ee',
+      lines: [],
+      active: i === 0,
+    })
+    if (i < left.length - 1) {
+      arrow(c, leftX + colW / 2, by + rowH, leftX + colW / 2, by + rowH + gap, { active: i === 0 })
+    }
+  })
+
+  right.forEach((line, i) => {
+    const by = startY + i * (rowH + gap)
+    classCard(c, rightX, by, colW, rowH, {
+      title: line,
+      headerBg: i === 0 ? '#fee2e2' : '#f1eee8',
+      lines: [],
+      dashed: i > 0,
+    })
+  })
+
+  txt(c, 'Catch pertama yang cocok menang; sisanya dilewati.', x + w / 2, y + h - 16, 9.2, 700, PALETTE.ink2, 'center')
+  c.restore()
+}
+
+function drawP10Modern(c: CanvasRenderingContext2D, t: number, x: number, y: number, w: number, h: number, intro: number) {
+  cardFrame(c, x, y, w, h, 'PHP 8.0+: throw Expression', 'Modern Syntax')
+  const p = easeOut(intro)
+  const gap = 18
+  const colW = (w - 70 - gap) / 2
+  const py = y + 50
+  const ph = h - 120
+
+  c.save()
+  c.globalAlpha = p
+  classCard(c, x + 26, py, colW, ph, {
+    stereotype: 'throw expression',
+    title: 'Null coalescing & match',
+    headerBg: '#dbeafe',
+    lines: [
+      "$email = $payload['email']",
+      '  ?? throw new InvalidArgumentException(...)',
+      '',
+      '$status = match($kode) {',
+      "  'A' => 'aktif',",
+      "  default => throw new UnhandledMatchError()",
+      '};',
+    ],
+  })
+  classCard(c, x + 26 + colW + gap, py, colW, ph, {
+    stereotype: 'non-capturing catch',
+    title: 'catch tanpa $e',
+    headerBg: '#dff0de',
+    lines: ['try {', '  $token = auth();', '} catch (JwtExpiredException) {', "  redirect('/login');", '}'],
+    active: true,
+  })
+  txt(c, 'Throw tetap exception; bedanya kini bisa dipakai sebagai ekspresi.', x + w / 2, y + h - 16, 9.2, 700, PALETTE.ink2, 'center')
+  c.restore()
+}
+
+function drawP10Custom(c: CanvasRenderingContext2D, t: number, x: number, y: number, w: number, h: number, intro: number) {
+  cardFrame(c, x, y, w, h, 'Custom Domain Exception', 'Rich Context')
+  const p = easeOut(intro)
+  const lw = Math.min(370, w * 0.48)
+  const rw = Math.min(290, w * 0.36)
+  const py = y + 50
+  const ph = h - 112
+
+  c.save()
+  c.globalAlpha = p
+  classCard(c, x + 26, py, lw, ph, {
+    stereotype: '«exception»',
+    title: 'SaldoTidakCukupException',
+    headerBg: '#fee2e2',
+    lines: ['extends RuntimeException', '+ string nomorRekening', '+ float saldoTersedia', '+ float nominalDiminta', '+ int code = 400', '+ __construct(...)'],
+    active: true,
+  })
+  classCard(c, x + w - 26 - rw, py, rw, ph, {
+    stereotype: 'konteks',
+    title: 'Data yang dibawa',
+    headerBg: '#f6e6c9',
+    lines: ['Rekening: UUI-ACC-1024', 'Saldo: Rp 1.000.000', 'Diminta: Rp 1.500.000', 'Kurang: Rp 500.000', 'HTTP 400'],
+  })
+  arrow(c, x + 26 + lw, py + ph / 2, x + w - 26 - rw, py + ph / 2, { label: 'throw', active: true })
+  txt(c, 'Pesan manusiawi + data terstruktur untuk handler.', x + w / 2, y + h - 16, 9.2, 700, PALETTE.ink2, 'center')
+  c.restore()
+}
+
+function drawP10Chaining(c: CanvasRenderingContext2D, t: number, x: number, y: number, w: number, h: number, intro: number) {
+  cardFrame(c, x, y, w, h, 'Exception Chaining / Wrapping', 'previous: $e')
+  const p = easeOut(intro)
+  const gap = 40
+  const cw = (w - 82 - gap * 2) / 3
+  const ch = Math.min(96, h * 0.28)
+  const py = y + 54
+
+  c.save()
+  c.globalAlpha = p
+  classCard(c, x + 26, py, cw, ch, {
+    stereotype: 'low-level',
+    title: 'PDOException',
+    headerBg: '#fee2e2',
+    lines: ['query gagal', 'driver error'],
+  })
+  classCard(c, x + 26 + cw + gap, py, cw, ch, {
+    stereotype: 'domain',
+    title: 'TransferDanaException',
+    headerBg: '#f6e6c9',
+    lines: ['"Transfer gagal"', 'previous: $e'],
+    active: true,
+  })
+  classCard(c, x + 26 + (cw + gap) * 2, py, cw, ch, {
+    stereotype: 'handler',
+    title: 'Global Handler',
+    headerBg: '#dff0de',
+    lines: ['log + request id', 'response aman'],
+  })
+  arrow(c, x + 26 + cw, py + ch / 2, x + 26 + cw + gap, py + ch / 2, { label: 'catch' })
+  arrow(c, x + 26 + cw * 2 + gap, py + ch / 2, x + 26 + (cw + gap) * 2, py + ch / 2, { label: 'throw', active: true })
+
+  const chainW = Math.min(560, w - 52)
+  const chainY = y + h - 160
+  classCard(c, x + (w - chainW) / 2, chainY, chainW, 54, {
+    title: 'Root cause tetap terlacak',
+    headerBg: '#eef2f8',
+    lines: ['TransferDanaException ← SaldoTidakCukupException ← PDOException'],
+    active: true,
+  })
+  arrow(c, x + 26 + cw + gap + cw / 2, py + ch, x + 26 + cw + gap + cw / 2, chainY, {
+    label: 'previous',
+    dashed: true,
+    active: true,
+  })
+  c.restore()
+}
+
+function drawP10Global(c: CanvasRenderingContext2D, t: number, x: number, y: number, w: number, h: number, intro: number) {
+  cardFrame(c, x, y, w, h, 'Global Exception Handler', 'Produksi Aman')
+  const p = easeOut(intro)
+  const gap = 18
+  const colW = (w - 70 - gap) / 2
+  const py = y + 50
+  const ph = h - 118
+
+  c.save()
+  c.globalAlpha = p
+  classCard(c, x + 26, py, colW, ph, {
+    stereotype: 'server log',
+    title: 'Detail lengkap',
+    headerBg: '#dbeafe',
+    lines: ['set_exception_handler()', 'error_log($e)', 'class · message · file:line', 'request_id: req-9f2', 'user: 1024 · route: /transfer', 'alert ke monitoring'],
+  })
+  classCard(c, x + 26 + colW + gap, py, colW, ph, {
+    stereotype: 'response pengguna',
+    title: 'Aman & generik',
+    headerBg: '#dff0de',
+    lines: ['HTTP 500', '"Terjadi kesalahan"', 'request_id: req-9f2', 'tanpa stack trace', 'tanpa SQL / kredensial', 'hubungi support'],
+    active: true,
+  })
+  txt(c, 'Jangan pernah menampilkan raw trace, query SQL, atau kredensial.', x + w / 2, y + h - 16, 9.2, 700, '#a13b2d', 'center')
+  c.restore()
+}
+
+function drawP10Case(c: CanvasRenderingContext2D, t: number, x: number, y: number, w: number, h: number, intro: number) {
+  cardFrame(c, x, y, w, h, 'Studi Kasus: RekeningBank::tarik()', 'State Konsisten')
+  const p = easeOut(intro)
+  const cx = x + w / 2
+  const topY = y + 46
+  const reqW = Math.min(230, w * 0.28)
+  const throwW = Math.min(250, w * 0.3)
+  const dW = 110
+  const dH = 56
+  const dcy = topY + 30
+  const catchW = Math.min(240, w * 0.28)
+  const resW = Math.min(230, w * 0.27)
+  const okW = Math.min(190, w * 0.22)
+  const botY = y + h - 112
+
+  c.save()
+  c.globalAlpha = p
+  classCard(c, x + 26, topY, reqW, 68, {
+    stereotype: 'request',
+    title: 'tarik()',
+    headerBg: '#dbeafe',
+    lines: ['Rp 1.500.000', 'saldo Rp 1.000.000'],
+  })
+  diamondShape(c, cx, dcy, dW, dH)
+  txt(c, 'saldo cukup?', cx, dcy, 8.8, 800, PALETTE.ink, 'center', true)
+  classCard(c, x + w - 26 - throwW, topY, throwW, 68, {
+    stereotype: 'throw',
+    title: 'SaldoTidakCukupException',
+    headerBg: '#fee2e2',
+    lines: ['nomor · saldo · nominal'],
+    active: true,
+  })
+  classCard(c, x + w - 26 - catchW, botY, catchW, 66, {
+    stereotype: 'catch',
+    title: '422 + pesan aman',
+    headerBg: '#f6e6c9',
+    lines: ['request_id untuk lapor'],
+  })
+  classCard(c, x + 26, botY, okW, 66, {
+    stereotype: 'ya · sukses',
+    title: 'Saldo berkurang',
+    headerBg: '#f1eee8',
+    lines: ['nominal cukup'],
+  })
+  classCard(c, cx - resW / 2, botY, resW, 66, {
+    stereotype: 'state',
+    title: 'Saldo tetap',
+    headerBg: '#dff0de',
+    lines: ['Rp 1.000.000', 'tanpa partial update'],
+    active: true,
+  })
+
+  arrow(c, x + 26 + reqW, topY + 34, cx - dW / 2, dcy, { label: 'validasi' })
+  arrow(c, cx + dW / 2, dcy, x + w - 26 - throwW, topY + 30, { label: 'tidak', active: true })
+  arrow(c, cx - dW * 0.18, dcy + dH / 2, x + 26 + okW / 2, botY, { label: 'ya', dashed: true })
+  arrow(c, x + w - 26 - throwW / 2, topY + 68, x + w - 26 - catchW / 2, botY, { label: 'lempar' })
+  arrow(c, x + w - 26 - catchW, botY + 33, cx + resW / 2, botY + 33)
+  c.restore()
+}
+
 export function drawOopScene(
   c: CanvasRenderingContext2D,
   scene: IsoScene,
@@ -639,6 +1054,33 @@ export function drawOopScene(
       break
     case 'oop_ocp_notif':
       drawOcpNotif(c, t, x, y, cw, ch, intro)
+      break
+    case 'oop_p10_failfast':
+      drawP10FailFast(c, t, x, y, cw, ch, intro)
+      break
+    case 'oop_p10_hierarchy':
+      drawP10Hierarchy(c, t, x, y, cw, ch, intro)
+      break
+    case 'oop_p10_flow':
+      drawP10Flow(c, t, x, y, cw, ch, intro)
+      break
+    case 'oop_p10_order':
+      drawP10Order(c, t, x, y, cw, ch, intro)
+      break
+    case 'oop_p10_modern':
+      drawP10Modern(c, t, x, y, cw, ch, intro)
+      break
+    case 'oop_p10_custom':
+      drawP10Custom(c, t, x, y, cw, ch, intro)
+      break
+    case 'oop_p10_chaining':
+      drawP10Chaining(c, t, x, y, cw, ch, intro)
+      break
+    case 'oop_p10_global':
+      drawP10Global(c, t, x, y, cw, ch, intro)
+      break
+    case 'oop_p10_case':
+      drawP10Case(c, t, x, y, cw, ch, intro)
       break
     default:
       drawFilosofi(c, t, x, y, cw, ch, intro)

@@ -7,6 +7,9 @@
   <a href="/Perkuliahan/pemrograman-oop-php/exception-handling" style="background-color: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
     📖 Baca Modul Pertemuan 10
   </a>
+  <a href="/Perkuliahan/pemrograman-oop-php/canvas-minggu-10" style="background-color: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+    🧯 Buka Kanvas Interaktif
+  </a>
 </div>
 
 <div style="position: relative; width: 100%; height: 75vh; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 10px 25px rgba(0,0,0,0.06);">

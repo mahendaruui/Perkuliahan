@@ -1,5 +1,11 @@
 # Minggu 10: Penanganan Kesalahan (Exception Handling) & Robust Error Flow di PHP 8+
 
+::: tip 🧯 Versi kanvas interaktif
+Materi ini tersedia sebagai kanvas OOP PHP **9 tahap**: dari fail-fast, hierarki `Throwable`, alur `try-catch-finally`, urutan catch, `throw` expression, custom exception, chaining, hingga handler global dan studi kasus rekening bank.
+
+[**Buka Kanvas Minggu 10 →**](/pemrograman-oop-php/canvas-minggu-10)
+:::
+
 ## 🎯 Capaian Pembelajaran (Sub-CPMK 4)
 Setelah menyelesaikan materi pada bab ini, mahasiswa diharapkan mampu:
 1. Memahami filosofi **Exception Handling** dan prinsip **Fail-Fast** dibandingkan metode *error status code* konvensional.
