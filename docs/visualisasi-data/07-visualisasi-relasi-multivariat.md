@@ -1,5 +1,11 @@
 # 📘 Modul 07: Visualisasi Korelasi, Matriks & Multivariat
 
+::: tip 🔗 Versi kanvas interaktif
+Materi ini tersedia sebagai kanvas **10 tahap**: scatter & koefisien korelasi, heatmap triangular mask, bubble chart, pair plot, parallel coordinates, Anscombe's Quartet, korelasi semu & Paradoks Simpson, treemap, dan Sankey.
+
+[**Buka Kanvas Minggu 7 →**](/visualisasi-data/canvas-minggu-7)
+:::
+
 ## 🎯 Capaian Pembelajaran (Sub-CPMK 2)
 Setelah mempelajari modul ini, mahasiswa diharapkan mampu:
 1. Menganalisis dan memvisualisasikan korelasi antar variabel menggunakan **Matriks Korelasi (*Correlation Heatmap*)** berarsitektur *Triangular Mask*.

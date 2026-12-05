@@ -47,7 +47,7 @@ export interface StoryMeta {
   /** Optional slide URL behind the "Slide" nav item. */
   slideHref?: string
   /** Optional renderer mode: 'iso' (default 2.5D), 'flowchart' (2D ISO 5807), 'timeseries' (2D charts), or 'oop' (2D OOP UML & dispatch). */
-  renderMode?: 'iso' | 'flowchart' | 'timeseries' | 'oop'
+  renderMode?: 'iso' | 'flowchart' | 'timeseries' | 'multivariate' | 'oop'
   crumb: string
   title: string
   subtitle: string
