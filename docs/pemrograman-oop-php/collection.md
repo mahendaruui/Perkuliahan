@@ -1,5 +1,11 @@
 # Minggu 11: Koleksi Objek (Object Collections) & Manipulasi Array Modern di PHP 8+
 
+::: tip 💻 Source code praktikum
+Paket contoh **runnable** untuk minggu ini tersedia: `MahasiswaCollection`, `ProdukCollection`, demo CLI, dan 27 tes perilaku.
+
+[**Buka Praktikum 11 — Source Code →**](/pemrograman-oop-php/praktikum-11)
+:::
+
 ## 🎯 Capaian Pembelajaran (Sub-CPMK 4)
 Setelah menyelesaikan materi pada bab ini, mahasiswa diharapkan mampu:
 1. Memahami filosofi **First-Class Collections** (*Object Calisthenics*) dan batasan keamanan tipe (*Type Safety*) pada array bawaan PHP.

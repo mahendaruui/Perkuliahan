@@ -1,0 +1,20 @@
+{
+  "name": "uui/oop-php-p11-praktikum",
+  "description": "Contoh source code praktikum Minggu 11 OOP PHP 8+: First-Class Collection, SPL, array fungsional, dan immutable transformation.",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "scripts": {
+    "demo": "php demo.php",
+    "demo:yudisium": "php demo.php yudisium",
+    "demo:produk": "php demo.php produk",
+    "test": "php tests/run.php"
+  }
+}
