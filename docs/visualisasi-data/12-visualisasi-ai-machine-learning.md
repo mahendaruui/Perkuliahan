@@ -1,5 +1,11 @@
 # 📘 Modul 12: Visualisasi Model AI, Machine Learning & Reduksi Dimensi
 
+::: tip 🧠 Versi kanvas 3D interaktif
+Materi minggu ini tersedia sebagai **kanvas 3D isometrik 8 tahap**: dari 64 dimensi fitur, proyeksi PCA, klaster t-SNE/UMAP, empat sel confusion matrix, kurva ROC vs PR, feature importance, diagnostik residual, hingga SHAP waterfall. Kamu bisa memutar kamera, zoom, dan mengganti tahap langsung di kanvas.
+
+[**Buka Kanvas 3D Minggu 12 →**](/visualisasi-data/canvas-minggu-12)
+:::
+
 ## 🎯 Capaian Pembelajaran (Sub-CPMK 4)
 
 Setelah mempelajari modul ini, mahasiswa diharapkan mampu:

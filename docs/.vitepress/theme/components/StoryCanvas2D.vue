@@ -144,14 +144,14 @@
           </div>
 
           <div class="three-caption" aria-hidden="true">
-            <span class="three-caption__eyebrow"><img class="three-caption__logo" :src="withBase('/uuifav.png')" alt="" />UUI · {{ meta.renderMode === 'flowchart' ? 'FLOWCHART' : meta.renderMode === 'timeseries' ? 'TIME SERIES' : meta.renderMode === 'multivariate' ? 'MULTIVARIAT' : meta.renderMode === 'oop' ? 'OOP PHP' : '2.5D' }} · TAHAP {{ current + 1 }} / {{ steps.length }}</span>
+            <span class="three-caption__eyebrow"><img class="three-caption__logo" :src="withBase('/uuifav.png')" alt="" />UUI · {{ meta.renderMode === 'flowchart' ? 'FLOWCHART' : meta.renderMode === 'timeseries' ? 'TIME SERIES' : meta.renderMode === 'multivariate' ? 'MULTIVARIAT' : meta.renderMode === 'oop' ? 'OOP PHP' : meta.renderMode === 'three' ? '3D · AI/ML' : '2.5D' }} · TAHAP {{ current + 1 }} / {{ steps.length }}</span>
             <strong>{{ step.panelTitle }}</strong>
           </div>
-          <div class="three-hint" aria-hidden="true">geser memindah · scroll zoom · double-click reset</div>
+          <div class="three-hint" aria-hidden="true">{{ meta.renderMode === 'three' ? 'drag memutar · scroll zoom · double-click reset' : 'geser memindah · scroll zoom · double-click reset' }}</div>
 
           <div v-if="threeLoading" class="three-loading">
             <span class="three-loader"></span>
-            <span>{{ meta.renderMode === 'flowchart' ? 'Menyiapkan kanvas flowchart…' : meta.renderMode === 'timeseries' ? 'Menyiapkan kanvas time series…' : meta.renderMode === 'multivariate' ? 'Menyiapkan kanvas multivariat…' : meta.renderMode === 'oop' ? 'Menyiapkan kanvas OOP…' : 'Menyiapkan kanvas 2.5D…' }}</span>
+            <span>{{ meta.renderMode === 'flowchart' ? 'Menyiapkan kanvas flowchart…' : meta.renderMode === 'timeseries' ? 'Menyiapkan kanvas time series…' : meta.renderMode === 'multivariate' ? 'Menyiapkan kanvas multivariat…' : meta.renderMode === 'oop' ? 'Menyiapkan kanvas OOP…' : meta.renderMode === 'three' ? 'Menyiapkan kanvas 3D…' : 'Menyiapkan kanvas 2.5D…' }}</span>
           </div>
           <div v-if="threeError" class="three-fallback">{{ threeError }}</div>
 
@@ -284,6 +284,7 @@ import { drawFlowchartScene } from './three/flowchart-kit'
 import { drawTimeSeriesScene } from './three/timeseries-kit'
 import { drawMultivariateScene } from './three/multivariate-kit'
 import { drawOopScene } from './three/oop-kit'
+import { createP12Stage, type P12Stage } from './three/viz-p12-three'
 
 const props = defineProps<{ story: Story; scenes: IsoScene[] }>()
 
@@ -464,12 +465,34 @@ let lastFrame = 0
 let canvasReady = false
 let resizeObserver: ResizeObserver | null = null
 let drag: { x: number; y: number; ox: number; oy: number } | null = null
+let threeStage: P12Stage | null = null
+let threePromise: Promise<any> | null = null
+
+function loadThree(): Promise<any> {
+  const win = window as any
+  if (win.THREE) return Promise.resolve(win.THREE)
+  if (!threePromise) {
+    threePromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = withBase('/vendor/three.min.js')
+      script.async = true
+      script.onload = () => resolve((window as any).THREE)
+      script.onerror = () => reject(new Error('Three.js gagal dimuat'))
+      document.head.appendChild(script)
+    })
+  }
+  return threePromise
+}
 
 function clampValue(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value))
 }
 
 function resizeCanvas() {
+  if (meta.value.renderMode === 'three') {
+    threeStage?.resize()
+    return
+  }
   const canvas = canvasEl.value
   const wrap = canvasWrap.value
   if (!canvas || !wrap || !ctx) return
@@ -484,7 +507,7 @@ function resizeCanvas() {
 }
 
 function drawCanvas(time: number) {
-  if (!ctx) return
+  if (!ctx || meta.value.renderMode === 'three') return
   const { width, height, dpr, zoom, panX, panY } = stage
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
   ctx.clearRect(0, 0, width, height)
@@ -555,6 +578,11 @@ function resetView() {
 
 function replay() {
   if (paused.value && !reducedMotion.value) paused.value = false
+  if (threeStage) {
+    threeStage.setPaused(paused.value)
+    threeStage.replay()
+    return
+  }
   stage.elapsed = 0
   stage.started = performance.now()
   drawCanvas(0)
@@ -563,6 +591,7 @@ function replay() {
 function togglePause() {
   paused.value = !paused.value
   if (!paused.value && reducedMotion.value) reducedMotion.value = false
+  threeStage?.setPaused(paused.value)
   lastFrame = 0
 }
 
@@ -629,7 +658,8 @@ watch(current, () => {
     window.history.replaceState({}, '', url)
   }
   stage.started = performance.now()
-  if (canvasReady) drawCanvas(reducedMotion.value ? 1.6 : stage.elapsed)
+  if (threeStage) threeStage.setStep(current.value)
+  else if (canvasReady) drawCanvas(reducedMotion.value ? 1.6 : stage.elapsed)
   nextTick(() => guideEl.value?.scrollTo({ top: 0, behavior: 'smooth' }))
 })
 
@@ -657,8 +687,34 @@ onMounted(() => {
 
   const canvas = canvasEl.value
   const wrap = canvasWrap.value
-  ctx = canvas?.getContext('2d') ?? null
-  if (!canvas || !wrap || !ctx) {
+  if (!canvas || !wrap) {
+    threeError.value = 'Kanvas tidak dapat dimuat di browser ini. Coba browser terbaru.'
+    threeLoading.value = false
+    return
+  }
+
+  if (meta.value.renderMode === 'three') {
+    resizeObserver = new ResizeObserver(() => resizeCanvas())
+    resizeObserver.observe(wrap)
+    loadThree()
+      .then((THREE) => {
+        if (!canvas.isConnected) return
+        threeStage = createP12Stage(canvas, THREE)
+        threeStage.setStep(current.value)
+        threeStage.setPaused(paused.value || reducedMotion.value)
+        threeStage.resize()
+        threeLoading.value = false
+      })
+      .catch((error: unknown) => {
+        const message = error instanceof Error ? error.message : 'WebGL tidak tersedia'
+        threeError.value = `Kanvas 3D tidak dapat dimuat: ${message}`
+        threeLoading.value = false
+      })
+    return
+  }
+
+  ctx = canvas.getContext('2d') ?? null
+  if (!ctx) {
     threeError.value = 'Kanvas 2.5D tidak dapat dimuat di browser ini. Coba browser terbaru.'
     threeLoading.value = false
     return
@@ -688,6 +744,8 @@ onMounted(() => {
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf)
   resizeObserver?.disconnect()
+  threeStage?.dispose()
+  threeStage = null
   window.removeEventListener('keydown', onKeydown)
   document.removeEventListener('fullscreenchange', onFullscreenChange)
   const canvas = canvasEl.value
@@ -2324,6 +2382,9 @@ onBeforeUnmount(() => {
 }
 
 .three-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
   cursor: grab;
   touch-action: none;
 }

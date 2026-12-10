@@ -22,6 +22,12 @@ Pelajari **8 tahap visualisasi deret waktu**: komponen tren/musiman/siklus/resid
 [**Buka Kanvas Minggu 11 →**](/visualisasi-data/canvas-minggu-11)
 :::
 
+::: tip 🧠 Kanvas 3D — Minggu 12: AI, ML & Ruang Dimensi
+Jelajahi **8 tahap visualisasi model AI** dalam kanvas 3D isometrik: dari 64 dimensi fitur, proyeksi PCA, klaster t-SNE/UMAP, confusion matrix, kurva ROC vs PR, feature importance, diagnostik residual, hingga SHAP waterfall. Kamu bisa memutar kamera dan zoom seperti melihat maket.
+
+[**Buka Kanvas 3D Minggu 12 →**](/visualisasi-data/canvas-minggu-12)
+:::
+
 ---
 
 ## 🏛️ Identitas Mata Kuliah

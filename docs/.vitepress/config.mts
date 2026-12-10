@@ -510,7 +510,8 @@ export default withMermaid(
             items: [
               { text: '🎨 Kanvas: Dari Data ke Insight', link: '/visualisasi-data/canvas' },
               { text: '🔗 Kanvas P7: Korelasi & Multivariat', link: '/visualisasi-data/canvas-minggu-7' },
-              { text: '📈 Kanvas P11: Time Series & OHLC', link: '/visualisasi-data/canvas-minggu-11' }
+              { text: '📈 Kanvas P11: Time Series & OHLC', link: '/visualisasi-data/canvas-minggu-11' },
+              { text: '🧠 Kanvas P12: AI, ML & Ruang 3D', link: '/visualisasi-data/canvas-minggu-12' }
             ]
           },
           {
