@@ -4,6 +4,10 @@
 Baca **[Buku Teori SIG — Bab 2](/sistem-informasi-geografis/TEORI-RPL#p2)** sebelum melanjutkan ke modul ini.
 :::
 
+::: tip 🎙️ Slide Presentasi Interaktif
+Lihat **[Slide Presentasi Pertemuan 2](/presentasi/pertemuan-2-sig)** atau buka **[Mode Fullscreen](/Perkuliahan/presentasi/pertemuan-2-data-spasial-vektor-raster.html){target="_blank"}** untuk perbandingan Vektor vs Raster, format file, dan jebakan koordinat.
+:::
+
 ::: tip 🎯 Capaian Pembelajaran (Sub-CPMK 2)
 - **CPMK Terkait:** CPMK 1
 - **Indikator:** Mahasiswa mampu membedakan data vektor (titik, garis, poligon), data raster, serta tabel atribut, dan mampu memilih format file spasial yang paling tepat (`GeoPackage`, `GeoJSON`, `Shapefile`, `GeoTIFF`).

@@ -11,6 +11,10 @@ Mata kuliah ini dirancang khusus bagi mahasiswa profesional yang sudah bekerja d
 Bacaan utama kelas RPL tersedia di **[Buku Teori Sistem Informasi Geografis untuk Kelas RPL](/sistem-informasi-geografis/TEORI-RPL)** — delapan bab teori ringan dengan analogi dunia kerja, studi kasus nyata, dan pertanyaan refleksi tanpa jargon yang membingungkan.
 :::
 
+::: tip 🎙️ Slide Presentasi Interaktif
+Slide presentasi sudah tersedia untuk **[Pertemuan 1: Pengantar SIG](/presentasi/pertemuan-1-sig)** dan **[Pertemuan 2: Data Spasial (Vektor, Raster & Atribut)](/presentasi/pertemuan-2-sig)** lengkap dengan catatan dosen dan narasi suara otomatis.
+:::
+
 ---
 
 ## 🏛️ Identitas Mata Kuliah

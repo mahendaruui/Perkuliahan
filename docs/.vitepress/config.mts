@@ -69,7 +69,8 @@ export default withMermaid(
             { text: '☕ Pemrograman OOP (Java)', link: '/presentasi/pertemuan-1-java' },
             { text: '📊 Visualisasi Data (Python)', link: '/presentasi/pertemuan-1-visualisasi-data' },
             { text: '🗄️ Big Data (IFR229)', link: '/presentasi/pertemuan-1-big-data' },
-            { text: '🏛️ Data Warehouse (IFR237)', link: '/presentasi/pertemuan-1-datawarehouse' }
+            { text: '🏛️ Data Warehouse (IFR237)', link: '/presentasi/pertemuan-1-datawarehouse' },
+            { text: '🗺️ Sistem Informasi Geografis (RPL)', link: '/presentasi/pertemuan-1-sig' }
           ]
         }
       ],
@@ -152,6 +153,14 @@ export default withMermaid(
               { text: 'Pertemuan 6: OLAP & SQL Analytics', link: '/presentasi/pertemuan-6-datawarehouse' },
               { text: 'Pertemuan 7: Implementasi & Optimasi', link: '/presentasi/pertemuan-7-datawarehouse' },
               { text: 'Pertemuan 8: Capstone, Tata Kelola & UAS', link: '/presentasi/pertemuan-8-datawarehouse' }
+            ]
+          },
+          {
+            text: '🗺️ Sistem Informasi Geografis (RPL)',
+            collapsed: false,
+            items: [
+              { text: 'Pertemuan 1: Pengantar SIG', link: '/presentasi/pertemuan-1-sig' },
+              { text: 'Pertemuan 2: Vektor, Raster & Atribut', link: '/presentasi/pertemuan-2-sig' }
             ]
           }
         ],

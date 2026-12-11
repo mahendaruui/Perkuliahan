@@ -88,6 +88,14 @@ Halaman ini memuat daftar slide presentasi interaktif berbasis web untuk perkuli
 | **07** | Implementasi & Optimasi | [Lihat di Web](/presentasi/pertemuan-7-datawarehouse) | [🚀 Buka Slide](/Perkuliahan/presentasi/pertemuan-7-implementasi-optimasi.html){target="_blank"} |
 | **08** | Proyek Akhir, Tata Kelola & UAS | [Lihat di Web](/presentasi/pertemuan-8-datawarehouse) | [🚀 Buka Slide](/Perkuliahan/presentasi/pertemuan-8-dw-capstone.html){target="_blank"} |
 
+---
+
+## 🗺️ Sistem Informasi Geografis (Kelas RPL)
+
+| Pertemuan | Topik Materi | Preview Web | Fullscreen Mode |
+| :--- | :--- | :--- | :--- |
+| **01** | Pengantar SIG & Cara Berpikir Spasial | [Lihat di Web](/presentasi/pertemuan-1-sig) | [🚀 Buka Slide](/Perkuliahan/presentasi/pertemuan-1-pengantar-sig.html){target="_blank"} |
+| **02** | Data Spasial: Vektor, Raster & Atribut | [Lihat di Web](/presentasi/pertemuan-2-sig) | [🚀 Buka Slide](/Perkuliahan/presentasi/pertemuan-2-data-spasial-vektor-raster.html){target="_blank"} |
 
 ---
 

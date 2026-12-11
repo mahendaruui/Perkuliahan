@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 2 - Data Spasial: Vektor, Raster &amp; Atribut | SIG Kelas RPL UUI</title>
+<meta name="description" content="Slide interaktif Pertemuan 2 Sistem Informasi Geografis (RPL): vektor (titik, garis, poligon), raster, tabel atribut, format file GeoPackage vs GeoJSON vs Shapefile, dan praktik GeoPandas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --uui-red:#c41e22;--uui-red-dark:#991519;--uui-red-soft:#fdecec;
+  --paper:#f5f4ef;--sheet:#ffffff;--ink:#111111;--ink-2:#2c2b27;--muted:#57554f;--line:#d5d2ca;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter','Helvetica Neue',system-ui,sans-serif;
+  background-color:var(--paper);
+  background-image:linear-gradient(to right,rgba(17,17,17,.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(17,17,17,.035) 1px,transparent 1px);
+  background-size:28px 28px;
+  color:var(--ink);overflow:hidden;height:100vh;width:100vw;display:flex;flex-direction:column;user-select:none;
+}
+header{padding:11px 22px;background:#fff;border-bottom:1.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;z-index:100}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-crest{width:34px;height:34px;padding:3px;background:#fff;border:1.5px solid var(--ink);border-radius:2px;box-shadow:2px 2px 0 var(--uui-red);display:grid;place-items:center}
+.brand-crest img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-text{font-size:.95rem;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.brand-text span{color:var(--uui-red)}
+.brand-sub{font-size:.74rem;color:var(--muted);font-family:'JetBrains Mono',monospace;font-weight:600}
+.header-controls{display:flex;align-items:center;gap:8px}
+.btn-icon,.timer-badge,.slide-badge{
+  background:#fff;border:1.25px solid var(--ink);color:var(--ink);padding:5px 11px;border-radius:2px;
+  font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  font-family:'JetBrains Mono',monospace;transition:all .15s ease;
+}
+.btn-icon:hover,.timer-badge:hover{background:var(--paper)}
+.timer-badge.paused{background:var(--uui-red-soft);color:var(--uui-red-dark);border-color:var(--uui-red)}
+.slide-badge{background:var(--uui-red);color:#fff;box-shadow:1.5px 1.5px 0 var(--ink);cursor:default}
+.audio-btn{background:var(--ink);color:#fff;border:1.25px solid var(--ink);padding:5px 12px;border-radius:2px;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace}
+.audio-btn.playing{background:var(--uui-red)}
+main{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:20px}
+.slide{
+  position:absolute;width:93%;max-width:1160px;height:88%;background:var(--sheet);
+  border:1.5px solid var(--ink);border-radius:2px;box-shadow:5px 5px 0 rgba(17,17,17,.12);
+  padding:40px 46px;display:flex;flex-direction:column;justify-content:center;
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:all .3s cubic-bezier(.16,1,.3,1);overflow-y:auto;
+}
+.slide.active{opacity:1;transform:none;pointer-events:auto;z-index:10}
+.slide.active .anim{animation:rise .42s cubic-bezier(.16,1,.3,1) both}
+.slide.active .anim:nth-child(2){animation-delay:.05s}.slide.active .anim:nth-child(3){animation-delay:.1s}.slide.active .anim:nth-child(4){animation-delay:.15s}.slide.active .anim:nth-child(5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide-tag{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:700;color:var(--uui-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+h1.slide-title{font-size:2.15rem;font-weight:900;line-height:1.14;letter-spacing:-.035em;margin-bottom:12px;color:var(--ink)}
+h2.slide-subtitle{font-size:1.05rem;font-weight:500;color:var(--muted);margin-bottom:20px;line-height:1.5}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+.card-box{background:#faf9f6;border:1.25px solid var(--ink);border-radius:2px;padding:16px 18px;box-shadow:2.5px 2.5px 0 #e5e3dc}
+.card-box.accent{border-left:4px solid var(--uui-red)}
+.card-icon{font-size:1.65rem;margin-bottom:8px}
+.card-title{font-size:1rem;font-weight:800;color:var(--ink);margin-bottom:5px;letter-spacing:-.015em}
+.card-desc{font-size:.86rem;color:var(--ink-2);line-height:1.55}
+.card-desc code{font-family:'JetBrains Mono',monospace;font-size:.82em;background:var(--paper);border:1px solid var(--line);padding:1px 5px;border-radius:2px}
+.custom-table{width:100%;border-collapse:collapse;margin-top:12px;border:1.5px solid var(--ink)}
+.custom-table th{background:#111;color:#fff;padding:9px 13px;font-size:.82rem;text-align:left;font-family:'JetBrains Mono',monospace;letter-spacing:.03em}
+.custom-table td{padding:9px 13px;font-size:.85rem;color:var(--ink-2);border-bottom:1px solid var(--line);background:#fff}
+.custom-table tr:nth-child(even) td{background:#faf9f6}
+pre{background:#141413;border:1.5px solid var(--ink);border-radius:2px;padding:15px 18px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.81rem;line-height:1.55;color:#f5f4ef;margin-top:10px}
+.kw{color:#f87171;font-weight:700}.st{color:#86efac}.cm{color:#9ca3af;font-style:italic}
+.callout{border:1.25px solid var(--ink);border-left:4px solid var(--uui-red);background:#faf9f6;padding:12px 16px;font-size:.88rem;line-height:1.55;margin-top:14px;border-radius:2px}
+details.quiz{background:#faf9f6;border:1.25px solid var(--ink);border-radius:2px;padding:12px 15px;margin-top:9px}
+details.quiz summary{cursor:pointer;font-weight:700;font-size:.92rem;color:var(--ink)}
+details.quiz .answer{margin-top:8px;font-size:.86rem;line-height:1.55;background:#eef8f0;border-left:3.5px solid #15803d;padding:9px 12px}
+.cover-slide{text-align:left;justify-content:center}
+.cover-pill{display:inline-block;background:var(--uui-red);color:#fff;border:1.5px solid var(--ink);box-shadow:2.5px 2.5px 0 var(--ink);padding:5px 13px;font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;letter-spacing:.06em;margin-bottom:18px}
+.author-row{margin-top:26px;display:inline-flex;align-items:center;gap:14px;padding:10px 18px;background:#faf9f6;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.author-row img{height:34px;width:auto}
+.author-name{font-weight:800;font-size:.94rem}.author-role{font-size:.76rem;color:var(--muted)}
+.slide-num{position:absolute;bottom:14px;right:20px;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted);font-weight:700}
+.slide-watermark{position:absolute;right:20px;bottom:38px;width:82px;opacity:.07;pointer-events:none}
+.notes-drawer{position:fixed;right:24px;bottom:72px;width:390px;max-width:90vw;background:#fff;border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px 16px;z-index:150;display:none;border-radius:2px}
+.notes-drawer.open{display:block}
+.notes-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:800;color:var(--uui-red)}
+.notes-body{font-size:.84rem;line-height:1.55;color:var(--ink-2)}
+footer{padding:12px 22px;background:#fff;border-top:1.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;z-index:100}
+.key-hint{font-size:.74rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.key-hint kbd{padding:1px 5px;border:1px solid var(--ink);border-radius:2px;background:var(--paper);font-size:.72rem}
+.progress-container{flex:1;max-width:360px;height:7px;background:var(--paper);border:1px solid var(--ink);margin:0 18px}
+.progress-bar{height:100%;width:0%;background:var(--uui-red);transition:width .25s ease}
+.nav-buttons{display:flex;gap:10px}
+.btn-nav{background:var(--uui-red);color:#fff;border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:7px 16px;border-radius:2px;font-weight:800;font-size:.84rem;cursor:pointer}
+.btn-nav.secondary{background:#fff;color:var(--ink)}
+.btn-nav:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+@media(max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}.slide{padding:24px 20px}h1.slide-title{font-size:1.55rem}.key-hint{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-crest"><img src="/Perkuliahan/uuifav.png" alt="Logo UUI"></div>
+    <div>
+      <div class="brand-text">SIG (<span>Kelas RPL</span>) · Pertemuan 2</div>
+      <div class="brand-sub">Universitas Ubudiyah Indonesia · S-1 Informatika</div>
+    </div>
+  </div>
+  <div class="header-controls">
+    <button class="audio-btn" id="btnAudio" onclick="toggleSpeech()">🎙️ Bacakan Slide</button>
+    <button class="btn-icon" onclick="toggleNotes()" title="Catatan Dosen (C)">💬 Catatan</button>
+    <div class="timer-badge" id="presentationTimer" title="Klik jeda, klik ganda reset">⏱️ 00:00</div>
+    <div class="slide-badge" id="slideIndicator">1 / 11</div>
+    <button class="btn-icon" onclick="toggleFullscreen()" title="Layar Penuh (F)">⛶</button>
+  </div>
+</header>
+
+<main>
+  <!-- Slide 1: Cover -->
+  <div class="slide active cover-slide">
+    <div class="cover-pill">PERTEMUAN 2 · KELAS RPL (REKOGNISI PEMBELAJARAN LAMPAU)</div>
+    <h1 class="slide-title anim" style="font-size:2.55rem;">Model Data Spasial: Vektor, Raster &amp; Tabel Atribut</h1>
+    <h2 class="slide-subtitle anim">Memilih bentuk geometri yang tepat dan format berkas modern (GeoPackage, GeoJSON, GeoTIFF) tanpa kebingungan.</h2>
+    <div class="author-row anim">
+      <img src="/Perkuliahan/uuilogo.png" alt="UUI">
+      <div>
+        <div class="author-name">Mahendar Dwi Payana, S.ST., M.T.</div>
+        <div class="author-role">Fakultas Sains dan Teknologi · Universitas Ubudiyah Indonesia</div>
+      </div>
+    </div>
+    <div class="slide-num">1 / 11</div>
+  </div>
+
+  <!-- Slide 2: Capaian -->
+  <div class="slide">
+    <div class="slide-tag">🎯 Sub-CPMK 2</div>
+    <h1 class="slide-title anim">Apa yang Akan Dikuasai Hari Ini?</h1>
+    <div class="grid-3 anim">
+      <div class="card-box accent">
+        <div class="card-icon">📐</div>
+        <div class="card-title">Vektor vs Raster</div>
+        <div class="card-desc">Membedakan kapan objek disimpan sebagai vektor (titik, garis, poligon) dan kapan memakai grid piksel raster.</div>
+      </div>
+      <div class="card-box accent">
+        <div class="card-icon">📊</div>
+        <div class="card-title">Tabel Atribut</div>
+        <div class="card-desc">Memahami relasi 1-ke-1 antara bentuk peta dengan baris data (seperti tabel Excel) untuk filter dan pewarnaan otomatis.</div>
+      </div>
+      <div class="card-box accent">
+        <div class="card-icon">📁</div>
+        <div class="card-title">Format File Modern</div>
+        <div class="card-desc">Memilih <code>.gpkg</code>, <code>.geojson</code>, <code>.shp</code>, atau <code>.tif</code> sesuai kebutuhan tim desktop maupun WebGIS.</div>
+      </div>
+    </div>
+    <div class="slide-num">2 / 11</div>
+  </div>
+
+  <!-- Slide 3: Vektor vs Raster -->
+  <div class="slide">
+    <div class="slide-tag">⚖️ Dua Dunia Data Spasial</div>
+    <h1 class="slide-title anim">Analogi: Gambar Teknik Penggaris vs Foto Kamera</h1>
+    <table class="custom-table anim">
+      <thead>
+        <tr><th>Aspek</th><th>Model Vektor</th><th>Model Raster</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Cara Simpan</b></td><td>Pasangan koordinat <code>(x, y)</code> &amp; garis penghubung</td><td>Matriks kotak piksel (baris × kolom)</td></tr>
+        <tr><td><b>Saat Di-zoom</b></td><td>Tetap tajam, tidak pecah</td><td>Tampak kotak-kotak piksel jika terlalu dekat</td></tr>
+        <tr><td><b>Contoh Data</b></td><td>Batas kecamatan, jalan, kantor cabang, pipa</td><td>Citra satelit, foto drone, ketinggian tanah (DEM), suhu</td></tr>
+        <tr><td><b>Ukuran File</b></td><td>Kecil (KB – MB)</td><td>Lebih besar (MB – GB) tergantung resolusi</td></tr>
+      </tbody>
+    </table>
+    <div class="slide-num">3 / 11</div>
+  </div>
+
+  <!-- Slide 4: Tiga Bentuk Vektor -->
+  <div class="slide">
+    <div class="slide-tag">📐 Geometri Vektor</div>
+    <h1 class="slide-title anim">Tiga Bentuk Dasar Data Vektor</h1>
+    <div class="grid-3 anim">
+      <div class="card-box accent">
+        <div class="card-icon">📍</div>
+        <div class="card-title">1. Titik (Point)</div>
+        <div class="card-desc">Satu pasangan koordinat <code>(x, y)</code>. Dipakai untuk objek yang fokusnya pada letak: ATM, tiang listrik, puskesmas, rumah pelanggan.</div>
+      </div>
+      <div class="card-box accent">
+        <div class="card-icon">🛣️</div>
+        <div class="card-title">2. Garis (LineString)</div>
+        <div class="card-desc">Rangkaian titik yang terhubung. Dipakai untuk jaringan jalan, sungai, jalur pipa air, kabel optik, dan rute pengiriman kurir.</div>
+      </div>
+      <div class="card-box accent">
+        <div class="card-icon">🔷</div>
+        <div class="card-title">3. Poligon (Polygon)</div>
+        <div class="card-desc">Garis tertutup membentuk luas area. Dipakai untuk batas desa/kecamatan, petak lahan, dan zona rawan banjir.</div>
+      </div>
+    </div>
+    <div class="callout anim">💡 <b>Tip Skala:</b> Sebuah kota bisa digambar sebagai <b>Titik</b> pada peta se-Indonesia, tetapi menjadi <b>Poligon</b> pada peta tata ruang provinsi.</div>
+    <div class="slide-num">4 / 11</div>
+  </div>
+
+  <!-- Slide 5: Raster & Resolusi -->
+  <div class="slide">
+    <div class="slide-tag">🖼️ Model Raster</div>
+    <h1 class="slide-title anim">Memahami Piksel &amp; Resolusi Spasial</h1>
+    <div class="grid-2 anim">
+      <div class="card-box accent">
+        <div class="card-title">Apa Isi Setiap Kotak Piksel?</div>
+        <div class="card-desc">Pada foto satelit biasa, tiap piksel menyimpan warna (RGB). Pada data analitis, tiap piksel menyimpan <b>nilai ukur nyata</b> — misalnya tinggi elevasi <code>145 meter</code>, curah hujan, atau suhu permukaan.</div>
+      </div>
+      <div class="card-box">
+        <div class="card-title">Arti Angka Resolusi</div>
+        <div class="card-desc">Resolusi <b>10 m</b> berarti 1 piksel mewakili area 10m × 10m di bumi.<br>• <b>Drone (~0,1–0,5 m):</b> sangat detail untuk survei aset/persil.<br>• <b>Sentinel-2 (10 m):</b> gratis untuk pantau lahan/hutan.<br>• <b>Landsat (30 m):</b> cocok untuk analisis wilayah luas.</div>
+      </div>
+    </div>
+    <div class="slide-num">5 / 11</div>
+  </div>
+
+  <!-- Slide 6: Tabel Atribut -->
+  <div class="slide">
+    <div class="slide-tag">🗂️ Otak Peta Vektor</div>
+    <h1 class="slide-title anim">Tabel Atribut: Menghubungkan Peta dengan Data Kerja</h1>
+    <h2 class="slide-subtitle anim">Setiap 1 objek di peta (titik/garis/poligon) memiliki 1 baris data di tabel atribut.</h2>
+    <table class="custom-table anim">
+      <thead>
+        <tr><th>id_cabang</th><th>nama_cabang</th><th>kecamatan</th><th>omzet_bulanan</th><th>geometry (POINT)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>CB-01</code></td><td>Cabang Syiah Kuala</td><td>Syiah Kuala</td><td>Rp 185 jt</td><td><code>POINT (95.3621 5.5724)</code></td></tr>
+        <tr><td><code>CB-02</code></td><td>Cabang Kuta Alam</td><td>Kuta Alam</td><td>Rp 240 jt</td><td><code>POINT (95.3280 5.5612)</code></td></tr>
+        <tr><td><code>CB-03</code></td><td>Cabang Ulee Kareng</td><td>Ulee Kareng</td><td>Rp 130 jt</td><td><code>POINT (95.3510 5.5490)</code></td></tr>
+      </tbody>
+    </table>
+    <div class="callout anim">✅ Mengubah kolom <code>omzet_bulanan</code> langsung memperbarui filter, ukuran simbol, maupun pewarnaan peta.</div>
+    <div class="slide-num">6 / 11</div>
+  </div>
+
+  <!-- Slide 7: Format File Spasial -->
+  <div class="slide">
+    <div class="slide-tag">📁 Panduan Format Berkas</div>
+    <h1 class="slide-title anim">Memilih Format Berkas Tanpa Bingung</h1>
+    <table class="custom-table anim">
+      <thead>
+        <tr><th>Format</th><th>Ekstensi</th><th>Kelebihan</th><th>Rekomendasi Pakai</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>GeoPackage</b></td><td><code>.gpkg</code></td><td><b>1 file tunggal</b>, modern, cepat, muat banyak layer</td><td><b>Utama</b> untuk kerja harian di QGIS &amp; arsip tim</td></tr>
+        <tr><td><b>GeoJSON</b></td><td><code>.geojson</code></td><td>Teks JSON ringan, langsung dibaca browser</td><td>WebGIS, API backend, Python Folium/Leaflet</td></tr>
+        <tr><td><b>Shapefile</b></td><td><code>.shp+.dbf+.shx+.prj</code></td><td>Format lama yang masih luas dipakai instansi</td><td>Hanya untuk bertukar data sistem lama (wajib zip semua file!)</td></tr>
+        <tr><td><b>GeoTIFF</b></td><td><code>.tif</code></td><td>Menyimpan grid piksel raster + koordinat bumi</td><td>Citra satelit, foto drone, data elevasi (DEM)</td></tr>
+      </tbody>
+    </table>
+    <div class="slide-num">7 / 11</div>
+  </div>
+
+  <!-- Slide 8: Jebakan Urutan Koordinat -->
+  <div class="slide">
+    <div class="slide-tag">⚠️ Jebakan Klasik</div>
+    <h1 class="slide-title anim">Hati-Hati Urutan Koordinat: (Lat, Lon) vs (Lon, Lat)</h1>
+    <div class="grid-2 anim">
+      <div class="card-box accent">
+        <div class="card-title">Google Maps &amp; Folium</div>
+        <div class="card-desc">Menggunakan urutan <b>(Latitude, Longitude)</b><br>Contoh Banda Aceh: <code>(5.5724, 95.3621)</code><br><i>Lintang dulu (Utara-Selatan), baru Bujur.</i></div>
+      </div>
+      <div class="card-box">
+        <div class="card-title">GeoJSON, Shapely &amp; PostGIS</div>
+        <div class="card-desc">Menggunakan urutan matematis sumbu <b>(X, Y) = (Longitude, Latitude)</b><br>Contoh Banda Aceh: <code>(95.3621, 5.5724)</code></div>
+      </div>
+    </div>
+    <div class="callout anim">🚨 Jika pin Anda tiba-tiba muncul di tengah laut Somalia atau Antartika, besar kemungkinan posisi <code>Lat</code> dan <code>Lon</code> tertukar!</div>
+    <div class="slide-num">8 / 11</div>
+  </div>
+
+  <!-- Slide 9: Praktikum GeoPandas -->
+  <div class="slide">
+    <div class="slide-tag">💻 Praktikum Ringan</div>
+    <h1 class="slide-title anim">Membuat GeoJSON &amp; GeoPackage dengan Python</h1>
+    <pre class="anim"><code><span class="kw">import</span> geopandas <span class="kw">as</span> gpd
+<span class="kw">from</span> shapely.geometry <span class="kw">import</span> Point
+
+data_cabang = {
+    <span class="st">"id_cabang"</span>: [<span class="st">"CB-01"</span>, <span class="st">"CB-02"</span>, <span class="st">"CB-03"</span>],
+    <span class="st">"nama_cabang"</span>: [<span class="st">"Cabang Syiah Kuala"</span>, <span class="st">"Cabang Kuta Alam"</span>, <span class="st">"Cabang Ulee Kareng"</span>],
+    <span class="st">"omzet_juta"</span>: [185, 240, 130],
+    <span class="st">"geometry"</span>: [
+        Point(95.3621, 5.5724),  <span class="cm"># Urutan (Longitude, Latitude)</span>
+        Point(95.3280, 5.5612),
+        Point(95.3510, 5.5490),
+    ]
+}
+
+gdf = gpd.GeoDataFrame(data_cabang, crs=<span class="st">"EPSG:4326"</span>)
+gdf.to_file(<span class="st">"cabang_uui.geojson"</span>, driver=<span class="st">"GeoJSON"</span>)
+gdf.to_file(<span class="st">"cabang_uui.gpkg"</span>, layer=<span class="st">"cabang"</span>, driver=<span class="st">"GPKG"</span>)</code></pre>
+    <div class="slide-num">9 / 11</div>
+  </div>
+
+  <!-- Slide 10: Kuis -->
+  <div class="slide">
+    <div class="slide-tag">🎮 Cek Pemahaman</div>
+    <h1 class="slide-title anim">Kuis Kilat 2 Menit (Klik untuk Cek Jawaban)</h1>
+    <details class="quiz anim">
+      <summary>❓ Mengapa tim yang mengirim file Shapefile tanpa .dbf dan .prj sering menyebabkan peta gagal dibuka?</summary>
+      <div class="answer">✅ Karena Shapefile memecah data ke beberapa file: <code>.shp</code> hanya menyimpan bentuk geometri, <code>.dbf</code> menyimpan tabel atributnya, dan <code>.prj</code> menyimpan sistem koordinatnya.</div>
+    </details>
+    <details class="quiz anim">
+      <summary>❓ Jika ingin membuat peta elevasi banjir dari foto drone, model mana yang dipakai: vektor atau raster?</summary>
+      <div class="answer">✅ Model <b>Raster</b> (misalnya GeoTIFF DEM), karena ketinggian tanah berubah kontinu di setiap piksel permukaan.</div>
+    </details>
+    <details class="quiz anim">
+      <summary>❓ Format apa yang paling praktis untuk dikirim sebagai lampiran ringan ke WebGIS browser?</summary>
+      <div class="answer">✅ <b>GeoJSON</b> (<code>.geojson</code>), karena berbentuk teks JSON yang langsung dipahami browser dan library Leaflet/Folium.</div>
+    </details>
+    <div class="slide-num">10 / 11</div>
+  </div>
+
+  <!-- Slide 11: Tugas & Penutup -->
+  <div class="slide cover-slide">
+    <div class="cover-pill">📝 TUGAS 2 (BOBOT 6%) &amp; PERTEMUAN BERIKUTNYA</div>
+    <h1 class="slide-title anim">Rancang Struktur Data Spasial Anda</h1>
+    <div class="grid-2 anim" style="margin-top:8px">
+      <div class="card-box accent">
+        <div class="card-title">📝 Tugas 2 — Klasifikasi Data Kerja</div>
+        <div class="card-desc">1. Dari 3 layer kasus kerja Tugas 1, tentukan modelnya (Titik / Garis / Poligon / Raster).<br>2. Rancang minimal <b>4 kolom atribut</b> untuk layer utama.<br>3. Jelaskan alasan memilih <b>GeoPackage</b> atau <b>GeoJSON</b>.</div>
+      </div>
+      <div class="card-box">
+        <div class="card-title">➡️ Pertemuan 3: Sistem Koordinat &amp; Proyeksi (CRS)</div>
+        <div class="card-desc">Kita akan membahas mengapa salah memilih CRS membuat hitungan luas lahan dan radius jarak meleset jauh, serta mengenal zona UTM Indonesia.</div>
+      </div>
+    </div>
+    <div class="slide-num">11 / 11</div>
+  </div>
+</main>
+
+<div class="notes-drawer" id="notesDrawer">
+  <div class="notes-head"><span>💬 CATATAN DOSEN (TRANSKRIP)</span><button onclick="toggleNotes()" style="border:0;background:none;cursor:pointer;font-weight:800">✕</button></div>
+  <div class="notes-body" id="notesBody"></div>
+</div>
+
+<footer>
+  <div class="key-hint">Navigasi: <kbd>←</kbd> <kbd>→</kbd> · Layar penuh: <kbd>F</kbd> · Catatan: <kbd>C</kbd> · Suara: <kbd>P</kbd></div>
+  <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="nav-buttons">
+    <button class="btn-nav secondary" id="btnPrev" onclick="prevSlide()" disabled>← Sebelumnya</button>
+    <button class="btn-nav" id="btnNext" onclick="nextSlide()">Selanjutnya →</button>
+  </div>
+</footer>
+
+<script>
+const notes = [
+  "Selamat datang pada Pertemuan 2 Sistem Informasi Geografis Kelas RPL. Hari ini kita membahas model data vektor, raster, tabel atribut, dan cara memilih format file peta.",
+  "Ada tiga tujuan utama: membedakan vektor dan raster, membaca tabel atribut di balik peta, serta memilih format file modern seperti GeoPackage dan GeoJSON.",
+  "Data vektor menyimpan koordinat titik dan garis sehingga tetap tajam saat diperbesar. Sebaliknya, raster menyimpan matriks kotak piksel seperti foto satelit.",
+  "Data vektor punya tiga bentuk dasar: titik untuk objek lokasi seperti cabang atau ATM, garis untuk jalan atau pipa, dan poligon untuk batas wilayah.",
+  "Pada data raster, angka resolusi menentukan ukuran satu kotak piksel di lapangan. Semakin kecil angkanya semakin detail, namun ukuran berkasnya semakin besar.",
+  "Tabel atribut membuat setiap titik atau poligon di peta memiliki baris data lengkap seperti Excel, sehingga peta bisa difilter dan diwarnai otomatis.",
+  "Untuk kerja harian di QGIS gunakan GeoPackage karena cukup satu file tunggal. Untuk WebGIS dan Python gunakan GeoJSON, dan hindari Shapefile kecuali bertukar dengan sistem lama.",
+  "Perhatikan jebakan klasik urutan koordinat: Google Maps memakai Lintang lalu Bujur, sedangkan GeoJSON dan PostGIS memakai X lalu Y yaitu Bujur lalu Lintang.",
+  "Contoh kode GeoPandas ini menunjukkan betapa ringkasnya menyimpan daftar lokasi cabang langsung ke format GeoJSON dan GeoPackage.",
+  "Silakan cek pemahaman Anda dengan mengklik tiga pertanyaan kuis kilat berikut.",
+  "Untuk Tugas 2, klasifikasikan tiga layer dari kasus kerja Anda beserta kolom atributnya. Pertemuan berikutnya kita akan membahas Sistem Koordinat dan Proyeksi Peta."
+];
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+const progressBar = document.getElementById('progressBar');
+const slideIndicator = document.getElementById('slideIndicator');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const notesDrawer = document.getElementById('notesDrawer');
+const notesBody = document.getElementById('notesBody');
+const btnAudio = document.getElementById('btnAudio');
+let timerSec = 0, timerRunning = true;
+const timerEl = document.getElementById('presentationTimer');
+
+document.querySelectorAll('.slide').forEach(s => {
+  const w = document.createElement('img');
+  w.src = '/Perkuliahan/uuifav.png'; w.alt = ''; w.className = 'slide-watermark';
+  s.appendChild(w);
+});
+
+setInterval(() => {
+  if (!timerRunning) return;
+  timerSec++;
+  const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+  const s = String(timerSec % 60).padStart(2, '0');
+  timerEl.textContent = `⏱️ ${m}:${s}`;
+}, 1000);
+timerEl.addEventListener('click', () => { timerRunning = !timerRunning; timerEl.classList.toggle('paused', !timerRunning); });
+timerEl.addEventListener('dblclick', () => { timerSec = 0; timerRunning = true; timerEl.classList.remove('paused'); timerEl.textContent = '⏱️ 00:00'; });
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  btnAudio.classList.remove('playing');
+  btnAudio.textContent = '🎙️ Bacakan Slide';
+}
+function toggleSpeech() {
+  if (!('speechSynthesis' in window)) return;
+  if (btnAudio.classList.contains('playing')) { stopSpeech(); return; }
+  const u = new SpeechSynthesisUtterance(notes[currentSlide] || '');
+  u.lang = 'id-ID';
+  u.onend = () => stopSpeech();
+  u.onerror = () => stopSpeech();
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+  btnAudio.classList.add('playing');
+  btnAudio.textContent = '⏸️ Hentikan Suara';
+}
+function toggleNotes() { notesDrawer.classList.toggle('open'); }
+function updateSlide() {
+  stopSpeech();
+  slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+  progressBar.style.width = ((currentSlide + 1) / totalSlides * 100) + '%';
+  slideIndicator.textContent = `${currentSlide + 1} / ${totalSlides}`;
+  btnPrev.disabled = currentSlide === 0;
+  btnNext.disabled = currentSlide === totalSlides - 1;
+  notesBody.textContent = notes[currentSlide] || '';
+}
+function nextSlide() { if (currentSlide < totalSlides - 1) { currentSlide++; updateSlide(); } }
+function prevSlide() { if (currentSlide > 0) { currentSlide--; updateSlide(); } }
+function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen().catch(() => {}); }
+
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); nextSlide(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'Backspace') { e.preventDefault(); prevSlide(); }
+  else if (e.key === 'Home') { e.preventDefault(); currentSlide = 0; updateSlide(); }
+  else if (e.key === 'End') { e.preventDefault(); currentSlide = totalSlides - 1; updateSlide(); }
+  else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+  else if (e.key === 'c' || e.key === 'C') toggleNotes();
+  else if (e.key === 'p' || e.key === 'P' || e.key === 's' || e.key === 'S') { e.preventDefault(); toggleSpeech(); }
+});
+let touchStartX = 0;
+document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+document.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - touchStartX; if (d > 50) prevSlide(); else if (d < -50) nextSlide(); });
+updateSlide();
+</script>
+</body>
+</html>

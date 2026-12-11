@@ -4,6 +4,10 @@
 Baca **[Buku Teori SIG — Bab 1](/sistem-informasi-geografis/TEORI-RPL#p1)** sebelum praktik. Fokus pertemuan ini adalah memahami mengapa sudut pandang lokasi mengubah kualitas keputusan kerja.
 :::
 
+::: tip 🎙️ Slide Presentasi Interaktif
+Lihat **[Slide Presentasi Pertemuan 1](/presentasi/pertemuan-1-sig)** atau buka **[Mode Fullscreen](/Perkuliahan/presentasi/pertemuan-1-pengantar-sig.html){target="_blank"}** untuk materi visual, kuis refleksi, dan narasi suara otomatis.
+:::
+
 ::: tip 🎯 Capaian Pembelajaran (Sub-CPMK 1)
 - **CPMK Terkait:** CPMK 1
 - **Indikator:** Mahasiswa mampu menjelaskan definisi SIG, lima komponen penyusun SIG, konsep *layer* peta, dan memetakan satu masalah operasional di tempat kerja menjadi pertanyaan spasial.
