@@ -55,7 +55,8 @@ export default withMermaid(
               items: [
                 { text: '📊 Visualisasi Data (Python)', link: '/visualisasi-data/' },
                 { text: '🗄️ Big Data (IFR229)', link: '/big-data/' },
-                { text: '🏛️ Data Warehouse (IFR237)', link: '/datawarehouse/' }
+                { text: '🏛️ Data Warehouse (IFR237)', link: '/datawarehouse/' },
+                { text: '🗺️ Sistem Informasi Geografis (RPL)', link: '/sistem-informasi-geografis/' }
               ]
             }
           ]
@@ -677,6 +678,50 @@ export default withMermaid(
             collapsed: false,
             items: [
               { text: 'Pertemuan 8: Proyek Akhir & UAS', link: '/datawarehouse/08-capstone-tata-kelola' }
+            ]
+          }
+        ],
+
+        '/sistem-informasi-geografis/': [
+          {
+            text: 'Informasi Mata Kuliah',
+            collapsed: false,
+            items: [
+              { text: '🗺️ Silabus & Peta Materi', link: '/sistem-informasi-geografis/' },
+              { text: '📋 Dokumen RPS OBE', link: '/sistem-informasi-geografis/RPS' },
+              { text: '📘 Buku Teori RPL', link: '/sistem-informasi-geografis/TEORI-RPL' }
+            ]
+          },
+          {
+            text: 'Bagian 1: Fondasi & Model Data',
+            collapsed: false,
+            items: [
+              { text: 'Pertemuan 1: Pengantar SIG & Berpikir Spasial', link: '/sistem-informasi-geografis/01-pengantar-sig' },
+              { text: 'Pertemuan 2: Data Spasial (Vektor, Raster & Atribut)', link: '/sistem-informasi-geografis/02-data-spasial-vektor-raster' }
+            ]
+          },
+          {
+            text: 'Bagian 2: Koordinat & Akuisisi Data',
+            collapsed: false,
+            items: [
+              { text: 'Pertemuan 3: Sistem Koordinat & Proyeksi (CRS)', link: '/sistem-informasi-geografis/03-sistem-koordinat-proyeksi' },
+              { text: 'Pertemuan 4: Akuisisi Data, GPS & Kualitas', link: '/sistem-informasi-geografis/04-akuisisi-digitasi-kualitas-data' }
+            ]
+          },
+          {
+            text: 'Bagian 3: Analisis & Basis Data',
+            collapsed: false,
+            items: [
+              { text: 'Pertemuan 5: Analisis Spasial (Buffer & Overlay)', link: '/sistem-informasi-geografis/05-analisis-spasial-dasar' },
+              { text: 'Pertemuan 6: Basis Data Spasial (PostGIS)', link: '/sistem-informasi-geografis/06-basis-data-spasial-postgis' }
+            ]
+          },
+          {
+            text: 'Bagian 4: Kartografi, WebGIS & Capstone',
+            collapsed: false,
+            items: [
+              { text: 'Pertemuan 7: Kartografi & WebGIS Interaktif', link: '/sistem-informasi-geografis/07-kartografi-webgis-interaktif' },
+              { text: 'Pertemuan 8: Proyek Akhir, Privasi & UAS', link: '/sistem-informasi-geografis/08-capstone-tata-kelola-sig' }
             ]
           }
         ]
