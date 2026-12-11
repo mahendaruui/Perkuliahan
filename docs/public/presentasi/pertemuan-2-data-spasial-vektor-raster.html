@@ -156,17 +156,22 @@ footer{padding:12px 22px;background:#fff;border-top:1.5px solid var(--ink);displ
   <div class="slide">
     <div class="slide-tag">⚖️ Dua Dunia Data Spasial</div>
     <h1 class="slide-title anim">Analogi: Gambar Teknik Penggaris vs Foto Kamera</h1>
-    <table class="custom-table anim">
-      <thead>
-        <tr><th>Aspek</th><th>Model Vektor</th><th>Model Raster</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><b>Cara Simpan</b></td><td>Pasangan koordinat <code>(x, y)</code> &amp; garis penghubung</td><td>Matriks kotak piksel (baris × kolom)</td></tr>
-        <tr><td><b>Saat Di-zoom</b></td><td>Tetap tajam, tidak pecah</td><td>Tampak kotak-kotak piksel jika terlalu dekat</td></tr>
-        <tr><td><b>Contoh Data</b></td><td>Batas kecamatan, jalan, kantor cabang, pipa</td><td>Citra satelit, foto drone, ketinggian tanah (DEM), suhu</td></tr>
-        <tr><td><b>Ukuran File</b></td><td>Kecil (KB – MB)</td><td>Lebih besar (MB – GB) tergantung resolusi</td></tr>
-      </tbody>
-    </table>
+    <div class="grid-2 anim" style="align-items:center;grid-template-columns:1.05fr 0.95fr;">
+      <table class="custom-table" style="margin-top:0;font-size:0.88rem;">
+        <thead>
+          <tr><th>Aspek</th><th>Model Vektor</th><th>Model Raster</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Cara Simpan</b></td><td>Koordinat <code>(x, y)</code></td><td>Matriks kotak piksel</td></tr>
+          <tr><td><b>Saat Di-zoom</b></td><td>Tetap tajam, tidak pecah</td><td>Tampak kotak piksel</td></tr>
+          <tr><td><b>Contoh Data</b></td><td>Batas wilayah, jalan, aset</td><td>Citra satelit, foto drone, DEM</td></tr>
+          <tr><td><b>Ukuran File</b></td><td>Kecil (KB – MB)</td><td>Lebih besar (MB – GB)</td></tr>
+        </tbody>
+      </table>
+      <div class="card-box" style="padding:10px;text-align:center;">
+        <img src="/Perkuliahan/images/sig/sig-vektor-raster.jpg" alt="Perbandingan Model Vektor vs Raster" style="width:100%;max-height:330px;object-fit:contain;border-radius:4px;display:block;">
+      </div>
+    </div>
     <div class="slide-num">3 / 11</div>
   </div>
 
@@ -217,17 +222,24 @@ footer{padding:12px 22px;background:#fff;border-top:1.5px solid var(--ink);displ
     <div class="slide-tag">🗂️ Otak Peta Vektor</div>
     <h1 class="slide-title anim">Tabel Atribut: Menghubungkan Peta dengan Data Kerja</h1>
     <h2 class="slide-subtitle anim">Setiap 1 objek di peta (titik/garis/poligon) memiliki 1 baris data di tabel atribut.</h2>
-    <table class="custom-table anim">
-      <thead>
-        <tr><th>id_cabang</th><th>nama_cabang</th><th>kecamatan</th><th>omzet_bulanan</th><th>geometry (POINT)</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><code>CB-01</code></td><td>Cabang Syiah Kuala</td><td>Syiah Kuala</td><td>Rp 185 jt</td><td><code>POINT (95.3621 5.5724)</code></td></tr>
-        <tr><td><code>CB-02</code></td><td>Cabang Kuta Alam</td><td>Kuta Alam</td><td>Rp 240 jt</td><td><code>POINT (95.3280 5.5612)</code></td></tr>
-        <tr><td><code>CB-03</code></td><td>Cabang Ulee Kareng</td><td>Ulee Kareng</td><td>Rp 130 jt</td><td><code>POINT (95.3510 5.5490)</code></td></tr>
-      </tbody>
-    </table>
-    <div class="callout anim">✅ Mengubah kolom <code>omzet_bulanan</code> langsung memperbarui filter, ukuran simbol, maupun pewarnaan peta.</div>
+    <div class="grid-2 anim" style="align-items:center;grid-template-columns:1.1fr 0.9fr;">
+      <div>
+        <table class="custom-table" style="margin-top:0;font-size:0.84rem;">
+          <thead>
+            <tr><th>id_cabang</th><th>nama_cabang</th><th>omzet</th><th>geometry</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>CB-01</code></td><td>Syiah Kuala</td><td>Rp 185 jt</td><td><code>POINT(95.36 5.57)</code></td></tr>
+            <tr><td><code>CB-02</code></td><td>Kuta Alam</td><td>Rp 240 jt</td><td><code>POINT(95.33 5.56)</code></td></tr>
+            <tr><td><code>CB-03</code></td><td>Ulee Kareng</td><td>Rp 130 jt</td><td><code>POINT(95.35 5.55)</code></td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:12px;">✅ Mengubah kolom <code>omzet</code> langsung memperbarui filter &amp; warna peta.</div>
+      </div>
+      <div class="card-box" style="padding:10px;text-align:center;">
+        <img src="/Perkuliahan/images/sig/sig-atribut-join.jpg" alt="Keterkaitan Peta dan Tabel Atribut" style="width:100%;max-height:310px;object-fit:contain;border-radius:4px;display:block;">
+      </div>
+    </div>
     <div class="slide-num">6 / 11</div>
   </div>
 

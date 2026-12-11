@@ -33,6 +33,8 @@ Berbeda dari gambar peta biasa (seperti file `.jpg` atau `.pdf` yang hanya bisa 
 
 Cara termudah memahami SIG adalah membayangkan **tumpukan lembar plastik transparan** (*layer*) yang sejajar pada koordinat yang sama:
 
+![Ilustrasi Konsep Layer Tumpukan Mika SIG](/images/sig/sig-layer-mika.jpg)
+
 ```mermaid
 flowchart TB
     L4["📍 Layer 4: Titik Aset / Pelanggan (Vektor Titik)"]
@@ -53,6 +55,8 @@ Dengan konsep *layer*, Anda dapat menyalakan atau mematikan lapisan sesuai audie
 ---
 
 ## 3. Lima Komponen Utama SIG
+
+![Diagram Lima Komponen Utama SIG](/images/sig/sig-5-komponen.jpg)
 
 1. **Manusia (*People*):** Pihak yang merumuskan pertanyaan bisnis dan membaca peta untuk mengambil tindakan.
 2. **Data (*Data*):** Peta dasar dan data atribut dari instansi/perusahaan (komponen terpenting sekaligus termahal).

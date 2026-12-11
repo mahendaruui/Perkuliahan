@@ -205,11 +205,16 @@ footer{padding:12px 22px;background:#fff;border-top:1.5px solid var(--ink);displ
     <div class="slide-tag">🧱 Konsep Inti</div>
     <h1 class="slide-title anim">Analogi Paling Mudah: Tumpukan Mika Transparan</h1>
     <h2 class="slide-subtitle anim">Setiap tema data disimpan di lapisannya sendiri (<i>layer</i>) agar mudah dinyalakan/dimatikan sesuai kebutuhan.</h2>
-    <div class="layer-stack anim">
-      <div class="layer-item" style="background:#fdecec">📍 Layer 4: Titik Lokasi Pelanggan &amp; Aset Kantor<span>Vektor Titik (Point)</span></div>
-      <div class="layer-item" style="background:#fef3c7">🛣️ Layer 3: Jaringan Jalan Utama &amp; Sungai<span>Vektor Garis (Line)</span></div>
-      <div class="layer-item" style="background:#e9f5ed">🗺️ Layer 2: Batas Kecamatan &amp; Zona Rawan Banjir<span>Vektor Poligon (Polygon)</span></div>
-      <div class="layer-item" style="background:#e8f2fc">🛰️ Layer 1: Citra Satelit / Peta Dasar (Basemap)<span>Data Raster (Piksel)</span></div>
+    <div class="grid-2 anim" style="align-items:center;">
+      <div class="layer-stack" style="margin-top:0;">
+        <div class="layer-item" style="background:#fdecec">📍 Layer 4: Titik Pelanggan &amp; Aset<span>Vektor Titik</span></div>
+        <div class="layer-item" style="background:#fef3c7">🛣️ Layer 3: Jaringan Jalan &amp; Sungai<span>Vektor Garis</span></div>
+        <div class="layer-item" style="background:#e9f5ed">🗺️ Layer 2: Batas Wilayah &amp; Persil<span>Vektor Poligon</span></div>
+        <div class="layer-item" style="background:#e8f2fc">🛰️ Layer 1: Citra Satelit / Peta Dasar<span>Data Raster</span></div>
+      </div>
+      <div class="card-box" style="padding:10px;text-align:center;">
+        <img src="/Perkuliahan/images/sig/sig-layer-mika.jpg" alt="Ilustrasi Tumpukan Layer SIG" style="width:100%;max-height:330px;object-fit:contain;border-radius:4px;display:block;">
+      </div>
     </div>
     <div class="slide-num">5 / 11</div>
   </div>
@@ -219,7 +224,10 @@ footer{padding:12px 22px;background:#fff;border-top:1.5px solid var(--ink);displ
     <div class="slide-tag">⚙️ Arsitektur Sistem</div>
     <h1 class="slide-title anim">Lima Komponen Penyusun SIG</h1>
     <h2 class="slide-subtitle anim">SIG bukan sekadar menginstal aplikasi peta — kelima elemen ini harus berjalan bersama:</h2>
-    <div class="grid-5 anim">
+    <div class="anim" style="text-align:center;margin-bottom:14px;">
+      <img src="/Perkuliahan/images/sig/sig-5-komponen.jpg" alt="Diagram 5 Komponen SIG" style="max-height:225px;width:auto;max-width:100%;border:1.5px solid #111111;border-radius:6px;display:inline-block;">
+    </div>
+    <div class="grid-5 anim" style="margin-top:0;">
       <div class="card-box"><div class="card-icon">👥</div><div class="card-title">1. Manusia</div><div class="card-desc">Analis &amp; pimpinan yang merumuskan pertanyaan kerja.</div></div>
       <div class="card-box accent"><div class="card-icon">🗂️</div><div class="card-title">2. Data</div><div class="card-desc">Peta dasar + tabel atribut (komponen paling mahal &amp; krusial).</div></div>
       <div class="card-box"><div class="card-icon">💻</div><div class="card-title">3. Software</div><div class="card-desc">QGIS (gratis), PostGIS, Python Folium, ArcGIS.</div></div>

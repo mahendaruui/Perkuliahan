@@ -19,6 +19,8 @@ Lihat **[Slide Presentasi Pertemuan 2](/presentasi/pertemuan-2-sig)** atau buka 
 
 Semua objek di permukaan bumi direpresentasikan dalam SIG menggunakan dua model utama:
 
+![Perbandingan Model Data Vektor vs Raster](/images/sig/sig-vektor-raster.jpg)
+
 ```mermaid
 flowchart LR
     DS["Data Spasial"] --> V["📐 Model Vektor<br/>Batas Tegas & Koordinat"]
@@ -48,6 +50,8 @@ flowchart LR
 ## 2. Tabel Atribut: Otak di Balik Bentuk Peta
 
 Di dalam data vektor, **geometri** (bentuk titik/garis/poligon) selalu berpasangan dengan **tabel atribut**:
+
+![Ilustrasi Geometri Peta Terhubung ke Tabel Atribut](/images/sig/sig-atribut-join.jpg)
 
 | `id_cabang` | `nama_cabang` | `kecamatan` | `omzet_bulanan` | `geometri (POINT)` |
 | :---: | :--- | :--- | :---: | :--- |
