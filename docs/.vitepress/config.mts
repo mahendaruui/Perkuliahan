@@ -267,7 +267,8 @@ export default withMermaid(
               { text: 'Minggu 10 — Exception Handling', link: '/pemrograman-oop-php/exception-handling' },
               { text: 'Minggu 11 — Collections & Array', link: '/pemrograman-oop-php/collection' },
               { text: '💻 Praktikum 11 — Source Code', link: '/pemrograman-oop-php/praktikum-11' },
-              { text: 'Minggu 12 — File Handling (I/O)', link: '/pemrograman-oop-php/file-handling' }
+              { text: 'Minggu 12 — File Handling (I/O)', link: '/pemrograman-oop-php/file-handling' },
+              { text: '💻 Praktikum 12 — Source Code', link: '/pemrograman-oop-php/praktikum-12' }
             ]
           },
           {

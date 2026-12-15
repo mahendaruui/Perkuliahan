@@ -1,5 +1,11 @@
 # Minggu 12: Manajemen Berkas (File Handling & I/O Streams) di PHP 8+
 
+::: tip 💻 Source code praktikum
+Paket contoh **runnable** untuk minggu ini tersedia: `CsvMahasiswaReader`, `JsonMahasiswaRepository`, `JsonProdukRepository`, `CsvExportService`, `DailyAuditLogger`, demo CLI, dan 27 tes perilaku.
+
+[**Buka Praktikum 12 — Source Code →**](/pemrograman-oop-php/praktikum-12)
+:::
+
 ## 🎯 Capaian Pembelajaran (Sub-CPMK 4)
 Setelah menyelesaikan materi pada bab ini, mahasiswa diharapkan mampu:
 1. Memahami filosofi persistensi data berbasis berkas (*File-based Persistence*) serta perbedaan antara **Stream-based I/O** dan **Buffered I/O**.
@@ -273,6 +279,52 @@ $logger = new DailyAuditLogger(__DIR__ . '/../../logs');
 $logger->log('info', 'Pengguna admin berhasil mengekspor berkas transkrip nilai.');
 $logger->log('warning', 'Percobaan akses kredensial tidak sah dari IP 192.168.1.50.');
 echo "✅ Audit log berhasil dicatat secara persisten ke sistem berkas.\n";
+```
+
+---
+
+## 📁 Struktur Folder Project Praktikum
+
+Agar pemisahan antara lapisan **Domain** (entitas dan kontrak repository) dan **Infrastructure** (I/O berkas, persistensi JSON, dan logging) rapi, project praktikum disusun dengan struktur berikut:
+
+```text
+praktikum/oop-php/pertemuan-12/
+├── demo.php                                      # Demo CLI tiga studi kasus
+├── composer.json                                 # Konfigurasi PSR-4 + script opsional
+├── README.md
+├── src/
+│   ├── autoload.php                              # Autoloader PSR-4 ringan tanpa dependency
+│   ├── Domain/
+│   │   ├── Model/
+│   │   │   ├── Mahasiswa.php                     # Entitas readonly Mahasiswa + statusKelulusan()
+│   │   │   └── ItemProduk.php                    # Entitas readonly ItemProduk + denganStok()
+│   │   └── Repository/
+│   │       ├── MahasiswaRepositoryInterface.php  # Kontrak repository Mahasiswa
+│   │       └── ProdukRepositoryInterface.php     # Kontrak repository Produk
+│   └── Infrastructure/
+│       ├── IO/
+│       │   ├── CsvMahasiswaReader.php            # Stream reader CSV via SplFileObject
+│       │   └── CsvExportService.php              # Exporter laporan kelulusan ke CSV (LOCK_EX)
+│       ├── Logging/
+│       │   └── DailyAuditLogger.php              # Audit logger harian (FILE_APPEND | LOCK_EX)
+│       └── Persistence/
+│           ├── JsonMahasiswaRepository.php       # Repository JSON Mahasiswa
+│           └── JsonProdukRepository.php          # Repository JSON Produk + stok atomik
+├── storage/
+│   ├── data/
+│   │   └── mahasiswa_import.csv                  # Data CSV awal untuk demonstrasi impor
+│   ├── logs/                                     # Berkas log harian (audit_YYYY-MM-DD.log)
+│   └── output/                                   # Berkas hasil ekspor (laporan_kelulusan.csv)
+└── tests/
+    └── run.php                                   # 27 tes perilaku I/O, locking, & repository
+```
+
+Jalankan dari direktori project:
+
+```bash
+cd praktikum/oop-php/pertemuan-12
+php demo.php
+php tests/run.php
 ```
 
 ---

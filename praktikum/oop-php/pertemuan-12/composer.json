@@ -1,0 +1,21 @@
+{
+  "name": "uui/oop-php-p12-praktikum",
+  "description": "Contoh source code praktikum Minggu 12 OOP PHP 8+: File Handling, SplFileObject, JSON_THROW_ON_ERROR, File Locking (flock), File-Based Repository Pattern, dan Daily Audit Logger.",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "scripts": {
+    "demo": "php demo.php",
+    "demo:mahasiswa": "php demo.php mahasiswa",
+    "demo:produk": "php demo.php produk",
+    "demo:logger": "php demo.php logger",
+    "test": "php tests/run.php"
+  }
+}
