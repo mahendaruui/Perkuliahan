@@ -1,0 +1,21 @@
+{
+  "name": "uui/oop-php-p13-praktikum",
+  "description": "Contoh source code praktikum Minggu 13 OOP PHP 8+: Prinsip Desain SOLID (SRP, OCP, LSP, ISP, DIP) dan E-Commerce Checkout Pipeline.",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "scripts": {
+    "demo": "php demo.php",
+    "demo:srp": "php demo.php srp",
+    "demo:isp": "php demo.php isp",
+    "demo:pipeline": "php demo.php pipeline",
+    "test": "php tests/run.php"
+  }
+}

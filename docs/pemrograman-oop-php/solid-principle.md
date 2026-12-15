@@ -1,5 +1,11 @@
 # Minggu 13: Prinsip Desain Perangkat Lunak SOLID di PHP 8+
 
+::: tip 💻 Source code praktikum
+Paket contoh **runnable** untuk minggu ini tersedia: implementasi SRP, OCP, LSP, ISP, DIP, `TransaksiPipelineService`, demo CLI, dan 19 tes perilaku.
+
+[**Buka Praktikum 13 — Source Code →**](/pemrograman-oop-php/praktikum-13)
+:::
+
 ## 🎯 Capaian Pembelajaran (Sub-CPMK 5)
 Setelah menyelesaikan materi pada bab ini, mahasiswa diharapkan mampu:
 1. Memahami latar belakang lahirnya **Prinsip Desain SOLID** (*Robert C. Martin / Uncle Bob*) dalam mengeliminasi 4 gejala pembusukan arsitektur (*Rigidity, Fragility, Immobility, Viscosity*).
@@ -312,6 +318,63 @@ $pipeline = new TransaksiPipelineService(
 );
 
 $pipeline->selesaikanTransaksi("Teuku Iskandar", 500_000.0, "08119876543");
+```
+
+---
+
+## 📁 Struktur Folder Project Praktikum
+
+Agar prinsip **SRP**, **OCP**, **ISP**, dan **DIP** tercermin langsung pada tata letak berkas, project praktikum dipisahkan ke dalam lapisan **Application**, **Domain**, dan **Infrastructure**:
+
+```text
+praktikum/oop-php/pertemuan-13/
+├── demo.php
+├── composer.json
+├── README.md
+├── src/
+│   ├── autoload.php                              # Autoloader PSR-4 ringan tanpa dependency
+│   ├── Application/
+│   │   └── Service/
+│   │       ├── KalkulatorPajakService.php        # SRP: kalkulasi PPN 11%
+│   │       └── TransaksiPipelineService.php      # DIP + OCP: orkestrasi checkout
+│   ├── Domain/
+│   │   ├── Diskon/
+│   │   │   ├── DiskonStrategyInterface.php       # OCP: kontrak strategi diskon
+│   │   │   ├── TanpaDiskon.php
+│   │   │   ├── DiskonMemberReguler.php
+│   │   │   └── DiskonFlashSale.php
+│   │   ├── Model/
+│   │   │   └── Pesanan.php                       # SRP: entitas readonly Pesanan
+│   │   ├── Notification/
+│   │   │   └── NotifierInterface.php             # DIP: kontrak kanal notifikasi
+│   │   ├── Payment/
+│   │   │   └── PaymentProcessorInterface.php     # DIP: kontrak gateway pembayaran
+│   │   └── Perangkat/
+│   │       ├── BisaCetakDokumen.php              # ISP: role interface cetak
+│   │       ├── BisaPindaiDokumen.php             # ISP: role interface scan
+│   │       └── BisaFaksimili.php                 # ISP: role interface fax
+│   └── Infrastructure/
+│       ├── Notification/
+│       │   ├── WhatsAppNotifier.php
+│       │   └── EmailNotifier.php
+│       ├── Payment/
+│       │   ├── QrisPaymentProcessor.php
+│       │   └── TransferBankPaymentProcessor.php
+│       ├── Perangkat/
+│       │   ├── PrinterRumahan.php                # LSP + ISP: hanya BisaCetakDokumen
+│       │   └── MesinFotokopiMultifungsi.php      # LSP + ISP: cetak, scan, fax
+│       └── Printing/
+│           └── InvoicePdfPrinter.php             # SRP: render invoice PDF
+└── tests/
+    └── run.php                                   # 19 tes perilaku SOLID & mock/stub DIP
+```
+
+Jalankan dari direktori project:
+
+```bash
+cd praktikum/oop-php/pertemuan-13
+php demo.php
+php tests/run.php
 ```
 
 ---

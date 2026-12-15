@@ -276,6 +276,7 @@ export default withMermaid(
             collapsed: false,
             items: [
               { text: 'Minggu 13 — Dasar SOLID Principle', link: '/pemrograman-oop-php/solid-principle' },
+              { text: '💻 Praktikum 13 — Source Code', link: '/pemrograman-oop-php/praktikum-13' },
               { text: 'Minggu 14 — Implementasi Aplikasi OOP', link: '/pemrograman-oop-php/aplikasi-oop' },
               { text: 'Minggu 15 — Mini Project OOP', link: '/pemrograman-oop-php/mini-project' },
               { text: 'Minggu 16 — Evaluasi & Presentasi UAS', link: '/pemrograman-oop-php/evaluasi-akhir' }
