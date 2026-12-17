@@ -51,6 +51,7 @@ Halaman ini memuat daftar slide presentasi interaktif berbasis web untuk perkuli
 | **09** | Visualisasi Interaktif & Web-Ready dengan Plotly | [Lihat di Web](/presentasi/pertemuan-9-visualisasi-data) | [🚀 Buka Slide](/Perkuliahan/presentasi/pertemuan-9-plotly-interaktif.html){target="_blank"} |
 | **10** | Visualisasi Data Geospasial & Pemetaan Wilayah (Folium) | [Lihat di Web](/presentasi/pertemuan-10-visualisasi-data) | [🚀 Buka Slide](/Perkuliahan/presentasi/pertemuan-10-geospasial-folium.html){target="_blank"} |
 | **11** | Visualisasi Data Deret Waktu (Time Series) & Finansial | [Lihat di Web](/presentasi/pertemuan-11-visualisasi-data) | [🚀 Buka Slide](/Perkuliahan/presentasi/pertemuan-11-time-series.html){target="_blank"} |
+| **13** | Dashboard Analitik Interaktif dengan Streamlit | [Lihat di Web](/presentasi/pertemuan-13-visualisasi-data) | [🚀 Buka Slide](/Perkuliahan/presentasi/pertemuan-13-dashboard-streamlit.html){target="_blank"} |
 
 ---
 

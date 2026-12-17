@@ -20,3 +20,5 @@ Curriculum Informatika Universitas Ubudiya.docx
 /kontrak-kuliah
 /scripts
 /v2
+# Local secrets written by `elevenlabs onboard`
+/.env

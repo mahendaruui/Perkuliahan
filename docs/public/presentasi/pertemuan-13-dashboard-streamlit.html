@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertemuan 11 - Visualisasi Data Deret Waktu & Finansial | Mahendar Dwi Payana, S.ST., M.T.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Slide interaktif Pertemuan 13 Visualisasi Data: model reaktif dan session_state, caching cache_data vs cache_resource, tata letak Streamlit, grafik Plotly dan column_config, multipage st.navigation, studi kasus Nusantara Retail, etika dan deploy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0284c7;--primary-hover:#0369a1;--primary-light:#e0f2fe;--secondary:#4f46e5;
+  --bg-page:#f8fafc;--card-bg:#fff;--text-main:#0f172a;--text-muted:#64748b;
+  --border:#e2e8f0;--border-dark:#cbd5e1;--accent-green:#059669;--accent-amber:#d97706;--accent-purple:#9333ea;--accent-pink:#db2777;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;background-color:var(--bg-page);color:var(--text-main);overflow:hidden;height:100vh;width:100vw;display:flex;flex-direction:column;user-select:none}
+header{padding:12px 24px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{height:32px;width:auto;border-radius:4px}
+.brand-text{font-size:.95rem;font-weight:700;letter-spacing:-.02em;color:#0f172a}
+.brand-text span{color:var(--primary)}
+.brand-sub{font-size:.75rem;color:var(--text-muted);font-weight:500}
+.header-controls{display:flex;align-items:center;gap:10px}
+.btn-icon{background:#fff;border:1px solid var(--border-dark);color:var(--text-main);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:6px;transition:all .2s ease;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.btn-icon:hover{background:#f1f5f9;border-color:#94a3b8}
+.timer-badge{background:#f1f5f9;border:1px solid var(--border-dark);color:#0f172a;padding:4px 12px;border-radius:20px;font-size:.82rem;font-weight:700;font-family:'Fira Code',monospace;display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;transition:all .2s ease}
+.timer-badge:hover{background:#e2e8f0;border-color:#94a3b8}
+.timer-badge.paused{color:#e11d48;border-color:#fda4af;background:#fff1f2}
+.slide-badge{background:#e0f2fe;border:1px solid #bae6fd;color:#0369a1;padding:4px 10px;border-radius:20px;font-size:.8rem;font-weight:700;font-family:'Fira Code',monospace}
+.audio-header-btn{background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);color:#fff;border:none;padding:6px 14px;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 2px 6px rgba(2,132,199,.25);transition:all .2s ease}
+.audio-header-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.audio-header-btn.playing{background:linear-gradient(135deg,#059669 0%,#047857 100%);box-shadow:0 0 0 3px rgba(16,185,129,.3)}
+.sound-wave{display:inline-flex;align-items:center;gap:2px;height:14px}
+.sound-bar{width:3px;height:100%;background:#fff;border-radius:2px;animation:wave 1s ease-in-out infinite alternate}
+.sound-bar:nth-child(2){animation-delay:.2s;height:60%}
+.sound-bar:nth-child(3){animation-delay:.4s;height:80%}
+@keyframes wave{0%{transform:scaleY(.3)}100%{transform:scaleY(1)}}
+.sound-wave.paused .sound-bar{animation:none;transform:scaleY(.4)}
+.autoplay-label{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#475569;cursor:pointer;background:#f1f5f9;border:1px solid var(--border-dark);padding:4px 10px;border-radius:8px;user-select:none;font-weight:600}
+.autoplay-label input{cursor:pointer;accent-color:#0284c7}
+.speed-select{background:#f1f5f9;border:1px solid var(--border-dark);color:#0f172a;border-radius:8px;padding:4px 8px;font-size:.8rem;font-weight:700;cursor:pointer;outline:none}
+main{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px}
+main::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 15% 10%,rgba(2,132,199,.08),transparent 60%),radial-gradient(600px 300px at 85% 90%,rgba(79,70,229,.08),transparent 60%);pointer-events:none}
+.slide{position:absolute;width:92%;max-width:1200px;height:86%;background:#fff;border:1px solid var(--border);border-radius:20px;padding:44px 48px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:scale(.95) translateY(20px);pointer-events:none;transition:all .4s cubic-bezier(.16,1,.3,1);box-shadow:0 20px 40px -15px rgba(0,0,0,.07),0 0 1px 1px rgba(0,0,0,.03);overflow-y:auto}
+.slide.active{opacity:1;transform:scale(1) translateY(0);pointer-events:auto;z-index:10}
+.slide.active .anim{animation:rise .55s cubic-bezier(.16,1,.3,1) both}
+.slide.active .anim:nth-child(2){animation-delay:.06s}.slide.active .anim:nth-child(3){animation-delay:.12s}.slide.active .anim:nth-child(4){animation-delay:.18s}.slide.active .anim:nth-child(5){animation-delay:.24s}.slide.active .anim:nth-child(6){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.slide-tag{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+h1.slide-title{font-size:2.3rem;font-weight:800;line-height:1.2;letter-spacing:-.03em;margin-bottom:14px;color:#0f172a}
+h2.slide-subtitle{font-size:1.1rem;font-weight:500;color:var(--text-muted);margin-bottom:24px;line-height:1.5}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.card-box{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:20px 22px;transition:all .3s ease}
+.card-box:hover{border-color:#38bdf8;box-shadow:0 10px 25px -5px rgba(2,132,199,.08);transform:translateY(-2px)}
+.card-icon{font-size:2rem;margin-bottom:10px}
+.card-title{font-size:1.08rem;font-weight:700;color:#0f172a;margin-bottom:6px}
+.card-desc{font-size:.88rem;color:#475569;line-height:1.6}
+.card-desc code,.pill-code{font-family:'Fira Code',monospace;font-size:.82em;background:#e0f2fe;border:1px solid #bae6fd;color:#0369a1;padding:1px 6px;border-radius:6px}
+.badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:.75rem;font-weight:700;margin-bottom:8px}
+.badge-blue{background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd}
+.badge-green{background:#d1fae5;color:#047857;border:1px solid #a7f3d0}
+.badge-purple{background:#f3e8ff;color:#7e22ce;border:1px solid #e9d5ff}
+.badge-amber{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
+.badge-pink{background:#fce7f3;color:#be185d;border:1px solid #fbcfe8}
+.badge-red{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+.custom-table{width:100%;border-collapse:collapse;margin-top:14px;border-radius:10px;overflow:hidden;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.custom-table th{background:#f1f5f9;color:#0f172a;padding:10px 14px;font-size:.88rem;text-align:left;font-weight:700;border-bottom:2px solid var(--border-dark)}
+.custom-table td{padding:10px 14px;font-size:.85rem;color:#334155;border-bottom:1px solid var(--border);background:#fff}
+.custom-table tr:hover td{background:#f8fafc}
+pre{background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:16px;overflow-x:auto;font-family:'Fira Code',monospace;font-size:.82rem;line-height:1.6;color:#f8fafc;margin-top:10px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.code-keyword{color:#fb7185;font-weight:600}.code-class{color:#38bdf8;font-weight:600}.code-func{color:#c084fc}.code-str{color:#4ade80}.code-var{color:#fde047}.code-num{color:#fb923c}.code-comment{color:#94a3b8;font-style:italic}
+footer{padding:14px 24px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;z-index:100;box-shadow:0 -1px 3px rgba(0,0,0,.03)}
+.progress-container{flex:1;max-width:400px;height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden;margin:0 20px}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#0284c7,#38bdf8,#6366f1);transition:width .3s ease}
+.nav-buttons{display:flex;gap:12px}
+.btn-nav{background:var(--primary);color:#fff;border:none;padding:8px 18px;border-radius:8px;font-weight:700;font-size:.9rem;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s ease;box-shadow:0 2px 4px rgba(2,132,199,.2)}
+.btn-nav:hover{background:var(--primary-hover);transform:scale(1.02)}
+.btn-nav.secondary{background:#fff;border:1px solid var(--border-dark);color:var(--text-main);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.btn-nav.secondary:hover{background:#f8fafc}
+.btn-nav:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.key-hint{font-size:.75rem;color:var(--text-muted);font-family:'Fira Code',monospace}
+.cover-slide{text-align:center;align-items:center;justify-content:center}
+.cover-badge{background:#e0f2fe;border:1px solid #bae6fd;color:#0369a1;padding:6px 16px;border-radius:30px;font-weight:700;font-size:.9rem;margin-bottom:20px;display:inline-block}
+.avatar-box{margin-top:24px;display:flex;align-items:center;gap:16px;background:#f8fafc;padding:10px 22px;border-radius:50px;border:1px solid var(--border-dark);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.avatar-img{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#0284c7);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem}
+.author-info{text-align:left}.author-name{font-weight:700;font-size:.95rem;color:#0f172a}.author-role{font-size:.78rem;color:var(--text-muted)}
+.hero-orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.orb-1{width:340px;height:340px;background:#bae6fd;top:-90px;left:-70px}
+.orb-2{width:300px;height:300px;background:#c7d2fe;bottom:-100px;right:-50px}
+.orb-3{width:180px;height:180px;background:#fbcfe8;top:30%;right:12%}
+.divider-slide{background:linear-gradient(135deg,#0c4a6e 0%,#0369a1 45%,#312e81 100%);border:none;color:#fff;text-align:left;justify-content:center}
+.divider-slide h1.slide-title{color:#fff;font-size:2.6rem}
+.divider-slide h2.slide-subtitle{color:#bae6fd}
+.divider-slide .slide-tag{color:#7dd3fc}
+.divider-num{font-family:'Fira Code',monospace;font-size:.85rem;color:#7dd3fc;letter-spacing:.2em;margin-bottom:10px}
+.slide-num{position:absolute;bottom:14px;right:20px;font-family:'Fira Code',monospace;font-size:.72rem;color:#94a3b8}
+.divider-slide .slide-num{color:#7dd3fc}
+.slide-watermark{position:absolute;right:22px;bottom:42px;width:105px;height:auto;opacity:.08;pointer-events:none;user-select:none;z-index:5}
+.divider-slide .slide-watermark{opacity:.16;filter:brightness(0) invert(1)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.stat{background:rgba(255,255,255,.7);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}
+.stat b{font-size:1.6rem;display:block;letter-spacing:-.02em;color:#0f172a}
+.stat small{color:var(--text-muted);font-weight:600}
+details.quiz{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:10px}
+details.quiz summary{cursor:pointer;font-weight:700;font-size:.92rem;color:#0f172a}
+details.quiz .answer{margin-top:10px;font-size:.88rem;color:#334155;line-height:1.6;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:10px 12px}
+.callout{border-radius:12px;padding:14px 18px;font-size:.88rem;line-height:1.6;margin-top:14px}
+.callout-blue{background:#f0f9ff;border:1px solid #bae6fd;color:#0369a1}
+.callout-green{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+.callout-amber{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.callout-red{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+.formula{background:linear-gradient(135deg,#0c4a6e,#0369a1 60%,#312e81);color:#fff;border-radius:14px;padding:20px;text-align:center;font-size:1.05rem;font-weight:800;letter-spacing:-.01em;margin-top:14px;line-height:1.9}
+.formula small{display:block;font-weight:500;font-size:.8rem;color:#bae6fd;margin-top:8px}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.rm-item{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.78rem}
+.rm-item b{display:block;font-size:.8rem;margin-bottom:4px;color:#0f172a}
+.rm-item.done{border-left:4px solid var(--primary);background:#f0f9ff}
+.rm-item.next{border:2px solid var(--primary);background:#e0f2fe}
+.check-list{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px;font-size:.88rem;color:#334155}
+.check-list li{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px}
+.output-block{background:#052e16;border:1px solid #166534;border-radius:12px;padding:14px 16px;font-family:'Fira Code',monospace;font-size:.8rem;line-height:1.7;color:#bbf7d0;margin-top:10px}
+.steps{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.step{display:flex;gap:14px;align-items:flex-start;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.step .no{flex:0 0 34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem}
+.step .txt b{font-size:.92rem;color:#0f172a}
+.step .txt p{font-size:.83rem;color:#475569;margin-top:3px;line-height:1.55}
+/* candle */
+.candle-row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:10px}
+.candle{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px}
+.candle h6{font-size:.82rem;font-weight:800;margin-bottom:8px}
+.candle .fig{height:150px;position:relative}
+.candle .wick{position:absolute;width:2px;left:50%;transform:translateX(-50%);background:#64748b}
+.candle .body{position:absolute;width:32px;left:50%;transform:translateX(-50%);border-radius:3px}
+.candle .lbl{position:absolute;font-size:.62rem;font-family:'Fira Code',monospace;color:#475569;left:calc(50% + 24px);white-space:nowrap}
+/* wave */
+.wave{height:130px;margin-top:12px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.wave svg{width:100%;height:100%;display:block}
+/* decomp */
+.decomp{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.decomp .dp{background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 9px}
+.decomp .dp h6{font-size:.66rem;font-weight:800;color:#0f172a;margin-bottom:3px}
+.decomp .dp svg{width:100%;height:32px;display:block}
+.narration-drawer{position:absolute;bottom:60px;left:50%;transform:translateX(-50%) translateY(120%);width:90%;max-width:900px;background:rgba(15,23,42,.96);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px 20px;box-shadow:0 20px 40px rgba(0,0,0,.45);z-index:90;display:flex;flex-direction:column;gap:10px;color:#f8fafc;transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .3s ease;opacity:0;pointer-events:none}
+.narration-drawer.open{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+.drawer-top{display:flex;justify-content:space-between;align-items:center}
+.lecturer-badge{display:flex;align-items:center;gap:8px;font-size:.82rem;font-weight:700;color:#38bdf8}
+.lecturer-badge span{background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.3);color:#38bdf8;padding:2px 8px;border-radius:6px;font-size:.72rem}
+.drawer-close{background:transparent;border:none;color:#94a3b8;font-size:1.1rem;cursor:pointer}
+.drawer-close:hover{color:#fff}
+.caption-text{font-size:.88rem;line-height:1.55;color:#e2e8f0;max-height:65px;overflow-y:auto;padding-right:6px}
+.audio-controls-row{display:flex;align-items:center;gap:12px}
+.btn-play-pause{background:#0284c7;color:#fff;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:all .2s ease}
+.btn-play-pause:hover{background:#0369a1;transform:scale(1.06)}
+.audio-scrub{flex:1;height:5px;background:rgba(255,255,255,.2);border-radius:3px;outline:none;cursor:pointer;accent-color:#38bdf8}
+.audio-time{font-family:'Fira Code',monospace;font-size:.75rem;color:#94a3b8;min-width:80px;text-align:right}
+@media (max-width:768px){
+.slide{padding:24px 20px;width:96%;height:90%}
+h1.slide-title{font-size:1.6rem}
+h2.slide-subtitle{font-size:.95rem;margin-bottom:18px}
+.grid-2,.grid-3,.grid-4,.stat-row,.roadmap,.candle-row{grid-template-columns:1fr}
+pre{font-size:.75rem}
+header .brand-sub,.key-hint,.autoplay-label,.speed-select{display:none}
+}
+
+/* ==== P13 additions ==== */
+.tight-table th,.tight-table td{padding:7px 12px;font-size:.82rem}
+.compact-card{padding:14px 16px}
+.compact-card .card-title{font-size:.95rem;margin-bottom:4px}
+.compact-card .card-desc{font-size:.81rem;line-height:1.5}
+.compact-card .card-icon{font-size:1.45rem;margin-bottom:6px}
+.compact-steps{gap:8px}
+.compact-steps .step{padding:10px 14px}
+.compact-steps .step .txt b{font-size:.87rem}
+.compact-steps .step .txt p{font-size:.79rem;line-height:1.45;margin-top:2px}
+.compact-list{gap:6px;font-size:.82rem;margin-top:8px}
+.compact-list li{padding:8px 12px}
+pre.compact{font-size:.74rem;line-height:1.5;padding:12px 14px;margin-top:8px}
+.shot-frame{background:#fff;border:1px solid var(--border-dark);border-radius:12px;overflow:hidden;box-shadow:0 10px 25px -12px rgba(0,0,0,.2)}
+.shot-frame img{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;object-position:top center}
+.shot-frame.tall img{max-height:400px}
+.shot-cap{font-size:.78rem;color:#475569;text-align:center;margin-top:6px;line-height:1.45}
+.step .txt p code,.card-desc code{font-family:'Fira Code',monospace}
+
+.check-list li{display:block;position:relative;padding-left:36px}
+.check-list li>span:first-child{position:absolute;left:12px;top:50%;transform:translateY(-50%);line-height:1}
+.compact-list li{padding:8px 12px 8px 34px}
+.compact-list li>span:first-child{left:12px}
+.slide .grid-2>*,.slide .grid-3>*{min-width:0}
+@media (max-width:768px){
+  header{flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .header-controls{flex-wrap:wrap;justify-content:flex-end;gap:6px}
+  .btn-icon,.audio-header-btn,.timer-badge,.slide-badge{font-size:.74rem;padding:4px 8px}
+  .slide .grid-2>*,.slide .grid-3>*{min-width:0}
+  .slide table{display:block;overflow-x:auto}
+  .shot-frame img{max-height:220px}
+  .narration-drawer{width:96%;padding:12px 14px;bottom:52px}
+  footer{flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .progress-container{max-width:100%;margin:0 8px;order:3;flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<img src="/Perkuliahan/uuilogo.png" alt="UUI Logo" class="brand-logo" onerror="this.style.display='none'">
+<div><div class="brand-text">VISUALISASI DATA <span>(PYTHON)</span></div><div class="brand-sub">Universitas Ubudiyah Indonesia — Pertemuan 13</div></div>
+</div>
+<div class="header-controls">
+<button class="audio-header-btn" id="btnAudioToggle" onclick="toggleAudio()" title="Putar/Jeda Narasi Dosen (P/S)">
+  <div class="sound-wave paused" id="soundWaveIcon"><div class="sound-bar"></div><div class="sound-bar"></div><div class="sound-bar"></div></div>
+  <span id="audioBtnLabel">🎙️ Narasi Dosen</span>
+</button>
+<label class="autoplay-label" title="Otomatis putar suara saat pindah slide (A)">
+  <input type="checkbox" id="chkAutoplay">
+  <span>Auto-Play</span>
+</label>
+<select class="speed-select" id="selAudioSpeed" onchange="changePlaybackRate(this.value)" title="Kecepatan Suara">
+  <option value="1.0">1.0x</option>
+  <option value="1.25" selected>1.25x</option>
+  <option value="1.5">1.5x</option>
+</select>
+<span class="timer-badge" id="presentationTimer" title="Timer Presentasi (Klik: Jeda/Lanjut, Dobel Klik: Reset)">⏱️ 00:00</span>
+<span class="slide-badge" id="slideIndicator">SLIDE 1 / …</span>
+<button class="btn-icon" onclick="toggleFullscreen()" title="Fullscreen (F)">⛶ Fullscreen</button>
+</div>
+</header>
+<main>
+<!-- SLIDE 1: COVER -->
+<div class="slide active cover-slide">
+<div class="hero-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<div style="position:relative">
+<span class="cover-badge">📊 IFR309 • BOBOT 3 SKS (T=2, P=1) • PERTEMUAN 13 / 16</span>
+<h1 class="slide-title anim" style="font-size:2.6rem;max-width:980px;">Dashboard Analitik Interaktif dengan Streamlit</h1>
+<h2 class="slide-subtitle anim" style="max-width:840px;margin:0 auto 10px auto;">Mengubah skrip Python menjadi aplikasi web interaktif: model reaktif, caching, tata letak, Plotly, dan halaman multipage.</h2>
+<div class="stat-row anim" style="max-width:780px;margin:18px auto 0 auto;">
+<div class="stat"><b>🛍️ 3 Halaman</b><small>Nusantara Retail</small></div>
+<div class="stat"><b>⚡ 2 Cache</b><small>cache_data · cache_resource</small></div>
+<div class="stat"><b>▶️ 1 Perintah</b><small>streamlit run app.py</small></div>
+</div>
+<div class="avatar-box anim"><div class="avatar-img">MD</div><div class="author-info"><div class="author-name">Mahendar Dwi Payana, S.ST., M.T.</div><div class="author-role">Dosen Pengampu • NIDN: 1331108701 • FST UUI</div></div></div>
+</div>
+<div class="slide-num">01 / 24</div>
+</div>
+
+<!-- SLIDE 2: CAPAIAN -->
+<div class="slide">
+<div class="slide-tag">🎯 Capaian Pembelajaran</div>
+<h1 class="slide-title anim">Kompetensi Pertemuan 13</h1>
+<h2 class="slide-subtitle anim">Streamlit mengubah skrip Python menjadi aplikasi web — tanpa HTML, CSS, atau JavaScript.</h2>
+<div class="grid-2 anim">
+<div class="card-box">
+<div class="card-title">📘 Capaian Pembelajaran (Sub-CPMK 3)</div>
+<ul class="check-list" style="margin-top:8px;">
+<li><span>⚡</span><b>Model reaktif:</b> pahami rerun &amp; <code>st.session_state</code>.</li>
+<li><span>🗄️</span><b>Caching:</b> pilih <code>cache_data</code> vs <code>cache_resource</code>.</li>
+<li><span>🧭</span><b>Tata letak:</b> sidebar, columns, tabs, metric, form.</li>
+<li><span>📈</span><b>Grafik &amp; tabel:</b> Plotly + <code>column_config</code>.</li>
+<li><span>🧩</span><b>Multipage:</b> <code>st.navigation</code>, etika &amp; deploy.</li>
+</ul>
+</div>
+<div class="card-box">
+<div class="card-title">🗺️ Alur Pembelajaran Hari Ini</div>
+<ul class="check-list" style="margin-top:8px;">
+<li><span>1️⃣</span>Model eksekusi reaktif &amp; <code>session_state</code></li>
+<li><span>2️⃣</span>Caching: data vs resource</li>
+<li><span>3️⃣</span>Tata letak &amp; komponen antarmuka</li>
+<li><span>4️⃣</span>Grafik Plotly &amp; tabel berformat</li>
+<li><span>5️⃣</span>Multipage + studi kasus Nusantara Retail</li>
+<li><span>6️⃣</span>Performa, etika, deploy &amp; praktikum</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 3: DIVIDER I -->
+<div class="slide divider-slide">
+<div class="divider-num">BAGIAN I — MODEL REAKTIF &amp; SESSION STATE</div>
+<h1 class="slide-title">⚡ Setiap Interaksi = Jalankan Ulang</h1>
+<h2 class="slide-subtitle">Streamlit menjalankan ulang seluruh script dari baris paling atas setiap kali pengguna berinteraksi.</h2>
+<div class="slide-num">03 / 24</div>
+</div>
+
+<!-- SLIDE 4: MODEL EKSEKUSI -->
+<div class="slide">
+<div class="slide-tag">🔄 Model Eksekusi</div>
+<h1 class="slide-title anim">Top-to-Bottom Rerun</h1>
+<h2 class="slide-subtitle anim">Berbeda dari framework web biasa yang memanggil satu handler, Streamlit mengeksekusi ulang seluruh script.</h2>
+<div class="grid-2 anim" style="margin-top:8px;gap:20px;">
+<div class="steps compact-steps">
+<div class="step"><div class="no">1</div><div class="txt"><b>👤 Interaksi pengguna</b><p>Geser slider, pilih multiselect, klik tombol.</p></div></div>
+<div class="step"><div class="no">2</div><div class="txt"><b>🔄 Rerun otomatis</b><p>Seluruh script dijalankan ulang dari atas ke bawah.</p></div></div>
+<div class="step"><div class="no">3</div><div class="txt"><b>⚡ Cache dipakai?</b><p>Argumen &amp; isi fungsi sama → ambil dari cache; jika tidak → hitung lalu simpan.</p></div></div>
+<div class="step"><div class="no">4</div><div class="txt"><b>🎨 Render ulang UI</b><p>Grafik, tabel, dan metrik digambar ulang.</p></div></div>
+<div class="step"><div class="no">5</div><div class="txt"><b>🧠 Pertahankan state</b><p>Nilai widget &amp; <code>st.session_state</code> bertahan.</p></div></div>
+</div>
+<div>
+<div class="card-title" style="font-size:.98rem;margin-bottom:6px;">🧰 Apa yang bertahan antar-rerun?</div>
+<table class="custom-table tight-table" style="margin-top:0;">
+<thead><tr><th>Hal</th><th>Perilaku</th></tr></thead>
+<tbody>
+<tr><td>Nilai widget (<code>key</code> sama)</td><td>Bertahan otomatis</td></tr>
+<tr><td>Variabel Python biasa</td><td><b>Dibuat ulang</b> tiap rerun</td></tr>
+<tr><td>Data antar-rerun</td><td><code>st.session_state</code></td></tr>
+<tr><td>Komputasi mahal</td><td><code>@st.cache_data</code> / <code>cache_resource</code></td></tr>
+<tr><td>Efek samping (tulis file, API)</td><td>Hanya di tombol / event</td></tr>
+</tbody>
+</table>
+<div class="callout callout-amber" style="margin-top:12px;font-size:.82rem;">⚠️ <b>Jangan</b> menaruh baca CSV, query DB, atau panggilan API berbayar di luar cache / event — semuanya akan terpanggil di setiap rerun.</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 5: SESSION STATE -->
+<div class="slide">
+<div class="slide-tag">🧠 Status Aplikasi</div>
+<h1 class="slide-title anim">st.session_state</h1>
+<h2 class="slide-subtitle anim">Kamus per sesi browser yang bertahan selama tab terbuka.</h2>
+<div class="grid-2 anim" style="gap:20px;">
+<div>
+<pre class="compact"><code><span class="code-comment"># views/ringkasan.py — snapshot KPI</span>
+<span class="code-keyword">if</span> st.<span class="code-func">button</span>(<span class="code-str">"Simpan snapshot"</span>, type=<span class="code-str">"primary"</span>):
+    st.session_state.<span class="code-func">setdefault</span>(<span class="code-str">"snapshots"</span>, []).<span class="code-func">append</span>({
+        <span class="code-str">"waktu"</span>: datetime.<span class="code-func">now</span>().<span class="code-func">strftime</span>(<span class="code-str">"%H:%M:%S"</span>),
+        <span class="code-str">"pendapatan"</span>: kpi[<span class="code-str">"pendapatan"</span>],
+        <span class="code-str">"profit"</span>: kpi[<span class="code-str">"profit"</span>],
+    })
+
+riwayat = st.session_state.<span class="code-func">get</span>(<span class="code-str">"snapshots"</span>, [])
+<span class="code-keyword">if</span> riwayat:
+    st.<span class="code-func">dataframe</span>(pd.<span class="code-func">DataFrame</span>(riwayat))</code></pre>
+</div>
+<div>
+<div class="card-box compact-card" style="border-left:4px solid #0284c7;"><div class="card-title">1 · <code>setdefault</code>, bukan <code>=</code></div><div class="card-desc">Memberi nilai awal tanpa menimpa riwayat yang sudah tersimpan setiap rerun.</div></div>
+<div class="card-box compact-card" style="margin-top:8px;border-left:4px solid #9333ea;"><div class="card-title">2 · Terikat sesi tab browser</div><div class="card-desc">Refresh penuh atau tab baru = sesi baru. Untuk data permanen gunakan database / file.</div></div>
+<div class="card-box compact-card" style="margin-top:8px;border-left:4px solid #059669;"><div class="card-title">3 · Jangan simpan data besar</div><div class="card-desc">Objek raksasa di tiap sesi membengkakkan RAM server. Simpan data di cache, bukan di sini.</div></div>
+<div class="callout callout-red" style="margin-top:10px;font-size:.82rem;">🚫 Menginisialisasi <code>st.session_state["hasil"] = []</code> di luar event → terhapus setiap rerun.</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 6: DIVIDER II -->
+<div class="slide divider-slide">
+<div class="divider-num">BAGIAN II — CACHING</div>
+<h1 class="slide-title">⚡ Komputasi Sekali, Pakai Berkali-kali</h1>
+<h2 class="slide-subtitle">Dua dekorator dengan peruntukan berbeda: <code>@st.cache_data</code> dan <code>@st.cache_resource</code>.</h2>
+<div class="slide-num">06 / 24</div>
+</div>
+
+<!-- SLIDE 7: CACHE_DATA VS CACHE_RESOURCE -->
+<div class="slide">
+<div class="slide-tag">🗄️ Caching</div>
+<h1 class="slide-title anim">cache_data vs cache_resource</h1>
+<h2 class="slide-subtitle anim" style="margin-bottom:10px;">Pilih sesuai jenis objek yang di-cache:</h2>
+<table class="custom-table tight-table anim" style="margin-top:0;">
+<thead><tr><th>Aspek</th><th><code>@st.cache_data</code></th><th><code>@st.cache_resource</code></th></tr></thead>
+<tbody>
+<tr><td><b>Cocok untuk</b></td><td>DataFrame, array, dict, hasil JSON</td><td>Koneksi DB, model ML, session HTTP</td></tr>
+<tr><td><b>Cara kerja</b></td><td>Menyalin (pickle) hasil ke tiap pemanggil</td><td>Mengembalikan objek yang sama (shared)</td></tr>
+<tr><td><b>Aman dimodifikasi?</b></td><td>Ya — setiap pemanggil dapat salinan</td><td><b>Tidak</b> — dipakai bersama antar-sesi</td></tr>
+<tr><td><b>Kunci cache</b></td><td>Argumen fungsi + isi fungsi</td><td>Argumen fungsi + isi fungsi</td></tr>
+<tr><td><b>Opsi umum</b></td><td><code>ttl</code>, <code>max_entries</code>, <code>show_spinner</code>, <code>hash_funcs</code></td><td><code>ttl</code>, <code>max_entries</code>, <code>show_spinner</code></td></tr>
+</tbody>
+</table>
+<div class="grid-2 anim" style="margin-top:12px;gap:16px;">
+<pre class="compact" style="margin-top:0;"><code><span class="code-comment"># utils/data.py — data → cache_data</span>
+<span class="code-func">@st.cache_data</span>(show_spinner=<span class="code-str">"Memuat dataset..."</span>)
+<span class="code-keyword">def</span> <span class="code-func">load_raw</span>(path: str = DATA_PATH) -&gt; pd.DataFrame:
+    df = pd.<span class="code-func">read_csv</span>(path, parse_dates=[<span class="code-str">"tanggal"</span>])
+    <span class="code-keyword">return</span> df</code></pre>
+<pre class="compact" style="margin-top:0;"><code><span class="code-comment"># resource → cache_resource</span>
+<span class="code-func">@st.cache_resource</span>
+<span class="code-keyword">def</span> <span class="code-func">get_koneksi</span>():
+    <span class="code-comment"># kredensial dari st.secrets, bukan hardcode</span>
+    <span class="code-keyword">return</span> <span class="code-func">buat_koneksi</span>(st.secrets[<span class="code-str">"database"</span>][<span class="code-str">"url"</span>])</code></pre>
+</div>
+<div class="callout callout-blue anim" style="margin-top:10px;font-size:.82rem;">💡 <b>Ciri mudah:</b> <b>data</b> untuk <code>cache_data</code>, <b>resource</b> untuk <code>cache_resource</code>. CSV dibaca sekali per proses; koneksi database dipakai bersama tanpa dibuat ulang.</div>
+</div>
+
+<!-- SLIDE 8: ATURAN CACHING -->
+<div class="slide">
+<div class="slide-tag">✅ Praktik Baik</div>
+<h1 class="slide-title anim">Aturan Caching yang Sehat</h1>
+<h2 class="slide-subtitle anim">Cache yang salah justru menghasilkan data basi atau bocor.</h2>
+<div class="grid-2 anim" style="gap:20px;">
+<ul class="check-list compact-list" style="margin-top:0;">
+<li><span>🔑</span><b>Argumen lengkap &amp; hashable</b> — variabel global yang berubah harus jadi argumen.</li>
+<li><span>🧬</span><b>Jangan mutasi hasil <code>cache_data</code></b> — setiap pemanggil menerima salinan.</li>
+<li><span>⏱️</span><b>Batasi umur cache</b> — <code>ttl=600</code> untuk data yang sering berubah.</li>
+<li><span>🧹</span><b>Bersihkan saat perlu</b> — <code>load_raw.clear()</code> setelah unggah data baru.</li>
+<li><span>🔒</span><b>Jangan simpan rahasia</b> atau data spesifik pengguna di cache bersama.</li>
+</ul>
+<div>
+<div class="card-box compact-card" style="border-left:4px solid #059669;"><div class="card-title">🧪 Uji apakah cache bekerja</div><div class="card-desc">Nyalakan <code>show_spinner</code> atau catat waktu muat di sidebar. Saat filter diubah, spinner <i>"Memuat dataset..."</i> tidak boleh muncul lagi.</div></div>
+<div class="card-box compact-card" style="margin-top:8px;border-left:4px solid #d97706;"><div class="card-title">♻️ Bersihkan dengan sadar</div><div class="card-desc"><code>load_raw.clear()</code> untuk satu fungsi, <code>st.cache_data.clear()</code> untuk semua — misalnya setelah pengguna mengunggah dataset baru.</div></div>
+<div class="callout callout-purple" style="margin-top:10px;font-size:.82rem;background:#f5f3ff;border:1px solid #ddd6fe;color:#5b21b6;border-radius:12px;padding:12px 16px;line-height:1.55;">🧠 <b>Cache ≠ session_state.</b> Cache dipakai bersama semua pengguna; session_state milik satu sesi browser.</div>
+</div>
+</div>
+</div>
+<!-- SLIDE 9: DIVIDER III -->
+<div class="slide divider-slide">
+<div class="divider-num">BAGIAN III — TATA LETAK &amp; KOMPONEN UI</div>
+<h1 class="slide-title">🧭 Dashboard yang Punya Hierarki</h1>
+<h2 class="slide-subtitle">Filter di satu tempat, angka kunci di atas, detail di bawah, dan ekspor mudah ditemukan.</h2>
+<div class="slide-num">09 / 24</div>
+</div>
+
+<!-- SLIDE 10: BLOK BANGUNAN -->
+<div class="slide">
+<div class="slide-tag">🧱 Komponen Antarmuka</div>
+<h1 class="slide-title anim">Blok Bangunan Dashboard</h1>
+<h2 class="slide-subtitle anim" style="margin-bottom:8px;">Komponen dipilih sesuai perannya, bukan sekadar agar tampilan ramai:</h2>
+<div class="grid-3 anim" style="gap:12px;margin-top:8px;">
+<div class="card-box compact-card" style="border-top:3px solid #0284c7;"><div class="card-title">📌 <code>st.sidebar</code></div><div class="card-desc">Filter &amp; navigasi. Kelompokkan dengan <code>st.divider()</code> dan <code>st.caption()</code>.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #0284c7;"><div class="card-title">🧱 <code>st.columns</code></div><div class="card-desc">Kartu / grafik berdampingan. Maksimal 3–5 kolom; menumpuk di layar sempit.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #0284c7;"><div class="card-title">🔢 <code>st.metric</code></div><div class="card-desc">Angka KPI + delta. Selalu sebut satuan &amp; periode pembanding.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #9333ea;"><div class="card-title">🗂️ <code>st.tabs</code></div><div class="card-desc">Memisahkan topik analisis. Semua tab tetap dieksekusi.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #9333ea;"><div class="card-title">📦 <code>st.container(border=True)</code></div><div class="card-desc">Kartu / wadah pembungkus KPI atau form.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #9333ea;"><div class="card-title">🔽 <code>st.expander</code></div><div class="card-desc">Detail opsional: metodologi, catatan, tabel pendukung.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #059669;"><div class="card-title">📝 <code>st.form</code></div><div class="card-desc">Banyak input, satu rerun — hanya saat tombol submit diklik.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #059669;"><div class="card-title">💬 <code>st.popover</code></div><div class="card-desc">Aksi ringkas atau menu bantuan tanpa memenuhi layar.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #059669;"><div class="card-title">🧭 <code>st.navigation</code></div><div class="card-desc">Navigasi multipage modern dengan label, ikon, dan urutan rapi.</div></div>
+</div>
+</div>
+
+<!-- SLIDE 11: METRIC -->
+<div class="slide">
+<div class="slide-tag">🔢 Kartu KPI</div>
+<h1 class="slide-title anim">st.metric: Delta yang Jujur</h1>
+<h2 class="slide-subtitle anim">Delta harus punya pembanding yang setara — bukan angka hiasan.</h2>
+<div class="grid-2 anim" style="gap:20px;">
+<pre class="compact" style="margin-top:0;"><code><span class="code-comment"># utils/data.py — periode pembanding setara</span>
+<span class="code-keyword">def</span> <span class="code-func">previous_period</span>(periode):
+    mulai, selesai = (pd.<span class="code-func">Timestamp</span>(x) <span class="code-keyword">for</span> x <span class="code-keyword">in</span> periode)
+    panjang = (selesai - mulai).days + <span class="code-num">1</span>
+    selesai_prev = mulai - pd.<span class="code-func">Timedelta</span>(days=<span class="code-num">1</span>)
+    mulai_prev = selesai_prev - pd.<span class="code-func">Timedelta</span>(days=panjang - <span class="code-num">1</span>)
+    <span class="code-keyword">return</span> mulai_prev.<span class="code-func">date</span>(), selesai_prev.<span class="code-func">date</span>()
+
+<span class="code-comment"># views/ringkasan.py — delta dihitung dari data</span>
+d_rev = (<span class="code-func">persen_perubahan</span>(kpi[<span class="code-str">"pendapatan"</span>], kpi_prev[<span class="code-str">"pendapatan"</span>])
+         <span class="code-keyword">if</span> ada_pembanding <span class="code-keyword">else</span> <span class="code-keyword">None</span>)
+d_margin = (kpi[<span class="code-str">"margin"</span>] - kpi_prev[<span class="code-str">"margin"</span>]
+            <span class="code-keyword">if</span> ada_pembanding <span class="code-keyword">else</span> <span class="code-keyword">None</span>)
+
+k1, k2 = st.<span class="code-func">columns</span>(<span class="code-num">2</span>)
+k1.<span class="code-func">metric</span>(<span class="code-str">"Pendapatan"</span>, <span class="code-func">rupiah</span>(kpi[<span class="code-str">"pendapatan"</span>]),
+         <span class="code-keyword">None</span> <span class="code-keyword">if</span> d_rev <span class="code-keyword">is</span> <span class="code-keyword">None</span> <span class="code-keyword">else</span> <span class="code-func">persen</span>(d_rev))</code></pre>
+<div>
+<ul class="check-list compact-list" style="margin-top:0;">
+<li><span>⚖️</span><b>Pembanding setara</b> — panjang periode sama, tepat sebelum periode aktif.</li>
+<li><span>📏</span><b>Margin dalam poin persentase (pp)</b>, bukan persen relatif.</li>
+<li><span>🚫</span><b>Tanpa pembanding → kirim <code>None</code></b>, bukan string <code>"—"</code>.</li>
+<li><span>🧮</span><b>Jangan hardcode</b> <code>"+14,2%"</code> — selalu hitung dari data.</li>
+</ul>
+<div class="callout callout-green" style="margin-top:10px;font-size:.82rem;">✅ Proyek memakai <b>Semester II 2025 (1 Jul – 31 Des)</b> vs <b>Semester I 2025</b>. Saat periode 1 Jan dimulai, delta otomatis disembunyikan.</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 12: FORM -->
+<div class="slide">
+<div class="slide-tag">📝 Input Berkelompok</div>
+<h1 class="slide-title anim">st.form: Banyak Input, Satu Rerun</h1>
+<h2 class="slide-subtitle anim">Input diproses saat tombol submit diklik, bukan setiap ketikan.</h2>
+<div class="grid-2 anim" style="gap:20px;">
+<pre class="compact" style="margin-top:0;"><code><span class="code-keyword">with</span> st.<span class="code-func">form</span>(<span class="code-str">"form_audit"</span>, clear_on_submit=<span class="code-keyword">True</span>):
+    kol1, kol2 = st.<span class="code-func">columns</span>([<span class="code-num">2</span>, <span class="code-num">1</span>])
+    catatan = kol1.<span class="code-func">text_input</span>(
+        <span class="code-str">"Temuan"</span>, placeholder=<span class="code-str">"Contoh: 7 duplikat"</span>)
+    tingkat = kol2.<span class="code-func">select_slider</span>(
+        <span class="code-str">"Tingkat"</span>,
+        options=[<span class="code-str">"Info"</span>, <span class="code-str">"Perlu dicek"</span>, <span class="code-str">"Kritis"</span>],
+        value=<span class="code-str">"Perlu dicek"</span>)
+    kirim = st.<span class="code-func">form_submit_button</span>(
+        <span class="code-str">"Simpan catatan"</span>, type=<span class="code-str">"primary"</span>)
+
+<span class="code-keyword">if</span> kirim <span class="code-keyword">and</span> catatan.<span class="code-func">strip</span>():
+    st.session_state.<span class="code-func">setdefault</span>(<span class="code-str">"audit_notes"</span>, []).<span class="code-func">append</span>(
+        {<span class="code-str">"temuan"</span>: catatan.<span class="code-func">strip</span>(), <span class="code-str">"tingkat"</span>: tingkat})</code></pre>
+<div>
+<div class="card-box compact-card" style="border-left:4px solid #0284c7;"><div class="card-title">📝 Kapan pakai form?</div><div class="card-desc">Input yang harus <b>lengkap sebelum diproses</b>: catatan audit, survei, filter lanjutan yang berat.</div></div>
+<div class="card-box compact-card" style="margin-top:8px;border-left:4px solid #059669;"><div class="card-title">🧭 Sidebar tanpa form</div><div class="card-desc">Filter eksploratif (tanggal, multiselect) lebih nyaman langsung bereaksi — pengguna ingin grafik segera berubah.</div></div>
+<div class="callout callout-amber" style="margin-top:10px;font-size:.82rem;">⚠️ Tanpa form, mengetik satu huruf di <code>text_input</code> sudah memicu rerun. Dengan <code>st.form</code>, semua input dikirim sekaligus.</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 13: DIVIDER IV -->
+<div class="slide divider-slide">
+<div class="divider-num">BAGIAN IV — GRAFIK INTERAKTIF &amp; TABEL DATA</div>
+<h1 class="slide-title">📈 Bukan Sekadar Menempel Grafik</h1>
+<h2 class="slide-subtitle">Gaya konsisten, judul yang menyampaikan pesan, format angka, dan ekspor yang sesuai tampilan.</h2>
+<div class="slide-num">13 / 24</div>
+</div>
+
+<!-- SLIDE 14: PLOTLY KONSISTEN -->
+<div class="slide">
+<div class="slide-tag">🎨 Gaya Visual</div>
+<h1 class="slide-title anim">Grafik Plotly yang Konsisten</h1>
+<h2 class="slide-subtitle anim">Satu helper gaya untuk semua grafik — bukan salin tempel <code>update_layout</code> di tiap halaman.</h2>
+<div class="grid-2 anim" style="gap:20px;">
+<pre class="compact" style="margin-top:0;"><code><span class="code-comment"># utils/charts.py — gaya terpusat</span>
+<span class="code-keyword">def</span> <span class="code-func">_rapikan</span>(fig, judul=<span class="code-keyword">None</span>, tinggi=<span class="code-num">340</span>):
+    tanpa_legenda = fig.layout.showlegend <span class="code-keyword">is</span> <span class="code-keyword">False</span>
+    fig.<span class="code-func">update_layout</span>(
+        template=<span class="code-str">"plotly_white"</span>, height=tinggi,
+        margin=<span class="code-func">dict</span>(l=<span class="code-num">8</span>, r=<span class="code-num">8</span>,
+                    t=<span class="code-num">52</span> <span class="code-keyword">if</span> judul <span class="code-keyword">else</span> <span class="code-num">12</span>,
+                    b=<span class="code-num">8</span> <span class="code-keyword">if</span> tanpa_legenda <span class="code-keyword">else</span> <span class="code-num">62</span>),
+        font=<span class="code-func">dict</span>(family=FONT, size=<span class="code-num">12</span>),
+        colorway=PALETTE,
+        legend=<span class="code-func">dict</span>(orientation=<span class="code-str">"h"</span>, y=<span class="code-num">-0.2</span>,
+                    x=<span class="code-num">0.5</span>, xanchor=<span class="code-str">"center"</span>),
+    )
+    <span class="code-keyword">if</span> judul:
+        fig.<span class="code-func">update_layout</span>(title=<span class="code-func">dict</span>(
+            text=judul, x=<span class="code-num">0</span>, xanchor=<span class="code-str">"left"</span>))
+    <span class="code-keyword">return</span> fig</code></pre>
+<div>
+<ul class="check-list compact-list" style="margin-top:0;">
+<li><span>🎨</span><b>Satu palet untuk satu makna</b> di semua halaman.</li>
+<li><span>🏷️</span><b>Judul menyatakan isi</b>, mis. "Tren pendapatan &amp; profit mingguan".</li>
+<li><span>📐</span><b>Legenda konsisten</b> agar tidak menabrak judul atau data.</li>
+<li><span>📏</span><b>Sumbu menyebut satuan</b> (Rp, unit, %) dan tick ringkas.</li>
+<li><span>↔️</span><b><code>width="stretch"</code></b> agar grafik mengikuti lebar kolom.</li>
+</ul>
+<div class="callout callout-blue" style="margin-top:10px;font-size:.8rem;line-height:1.55;">📊 <b>Pertanyaan → grafik:</b> tren → line + MA 7 hari · peringkat → bar horizontal · hierarki → treemap · komposisi → donut · dua metrik → scatter · outlier → box plot.</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 15: TABEL & EKSPOR -->
+<div class="slide">
+<div class="slide-tag">📑 Tabel Data</div>
+<h1 class="slide-title anim">Tabel Berformat &amp; Ekspor CSV</h1>
+<h2 class="slide-subtitle anim"><code>column_config</code> memformat tampilan tanpa mengubah data; unduhan sama dengan yang dilihat.</h2>
+<div class="grid-2 anim" style="gap:20px;">
+<pre class="compact" style="margin-top:0;"><code>st.<span class="code-func">dataframe</span>(
+    produk.<span class="code-func">sort_values</span>(<span class="code-str">"pendapatan"</span>, ascending=<span class="code-keyword">False</span>),
+    hide_index=<span class="code-keyword">True</span>, width=<span class="code-str">"stretch"</span>,
+    column_config={
+        <span class="code-str">"pendapatan"</span>: st.column_config.<span class="code-func">NumberColumn</span>(
+            <span class="code-str">"Pendapatan"</span>, format=<span class="code-str">"Rp %,d"</span>),
+        <span class="code-str">"margin_%"</span>: st.column_config.<span class="code-func">NumberColumn</span>(
+            <span class="code-str">"Margin"</span>, format=<span class="code-str">"%.1f%%"</span>),
+        <span class="code-str">"kontribusi_%"</span>: st.column_config.<span class="code-func">ProgressColumn</span>(
+            <span class="code-str">"Kontribusi"</span>, min_value=<span class="code-num">0</span>,
+            max_value=<span class="code-num">100</span>, format=<span class="code-str">"%.1f%%"</span>),
+    },
+)
+
+st.<span class="code-func">download_button</span>(
+    <span class="code-str">"⬇️ Unduh CSV terfilter"</span>,
+    data=df[kolom].<span class="code-func">to_csv</span>(index=<span class="code-keyword">False</span>).<span class="code-func">encode</span>(<span class="code-str">"utf-8"</span>),
+    file_name=<span class="code-str">"nusantara_retail_terfilter.csv"</span>,
+    mime=<span class="code-str">"text/csv"</span>,
+)</code></pre>
+<div>
+<div class="card-box compact-card" style="border-left:4px solid #0284c7;"><div class="card-title">🔢 Format sprintf-js</div><div class="card-desc"><code>"Rp %,d"</code> memberi pemisah ribuan; <code>"%.1f%%"</code> untuk persen. <code>DateColumn</code> untuk tanggal.</div></div>
+<div class="card-box compact-card" style="margin-top:8px;border-left:4px solid #059669;"><div class="card-title">📤 Ekspor = tampilan</div><div class="card-desc">CSV memakai <code>df</code> yang sudah difilter dan disaring status — bukan data mentah.</div></div>
+<div class="callout callout-red" style="margin-top:10px;font-size:.82rem;">⚠️ Mengekspor pesanan batal/refund yang tidak terlihat di grafik akan membingungkan penerima laporan.</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 16: DIVIDER V -->
+<div class="slide divider-slide">
+<div class="divider-num">BAGIAN V — MULTIPAGE &amp; STUDI KASUS</div>
+<h1 class="slide-title">🛍️ Nusantara Retail</h1>
+<h2 class="slide-subtitle">Menggabungkan semua konsep menjadi dashboard tiga halaman yang berjalan nyata.</h2>
+<div class="slide-num">16 / 24</div>
+</div>
+<!-- SLIDE 17: MULTIPAGE -->
+<div class="slide">
+<div class="slide-tag">🧩 Aplikasi Multipage</div>
+<h1 class="slide-title anim">Multipage dengan st.navigation</h1>
+<h2 class="slide-subtitle anim">Satu tempat untuk konfigurasi aplikasi; folder halaman bebas kita atur sendiri.</h2>
+<div class="grid-2 anim" style="gap:20px;">
+<pre class="compact" style="margin-top:0;"><code><span class="code-comment"># app.py — entry point aplikasi</span>
+st.<span class="code-func">set_page_config</span>(
+    page_title=<span class="code-str">"Nusantara Retail · Dashboard"</span>,
+    page_icon=<span class="code-str">"🛍️"</span>, layout=<span class="code-str">"wide"</span>,
+    initial_sidebar_state=<span class="code-str">"expanded"</span>,
+)
+<span class="code-func">inject_css</span>()
+
+navigasi = st.<span class="code-func">navigation</span>(
+    [
+        st.<span class="code-func">Page</span>(<span class="code-str">"views/ringkasan.py"</span>,
+                title=<span class="code-str">"Ringkasan Eksekutif"</span>, icon=<span class="code-str">"📊"</span>, default=<span class="code-keyword">True</span>),
+        st.<span class="code-func">Page</span>(<span class="code-str">"views/analitik_produk.py"</span>,
+                title=<span class="code-str">"Analitik Produk"</span>, icon=<span class="code-str">"📈"</span>),
+        st.<span class="code-func">Page</span>(<span class="code-str">"views/kualitas_data.py"</span>,
+                title=<span class="code-str">"Kualitas Data"</span>, icon=<span class="code-str">"🧪"</span>),
+    ],
+    position=<span class="code-str">"sidebar"</span>,
+)
+navigasi.<span class="code-func">run</span>()</code></pre>
+<div>
+<pre class="compact" style="margin-top:0;"><code>praktikum/visualisasi-data/pertemuan-13/
+├── app.py                <span class="code-comment"># config + st.navigation</span>
+├── views/
+│   ├── ringkasan.py      <span class="code-comment"># KPI, tren, kategori, kanal, data</span>
+│   ├── analitik_produk.py
+│   └── kualitas_data.py  <span class="code-comment"># audit + form catatan</span>
+├── utils/
+│   ├── data.py           <span class="code-comment"># loader cache, filter, KPI</span>
+│   ├── charts.py         <span class="code-comment"># Plotly bergaya konsisten</span>
+│   └── ui.py             <span class="code-comment"># rupiah, header, empty state</span>
+├── data/penjualan_retail_2025.csv
+├── scripts/make_dataset.py
+├── .streamlit/config.toml
+├── requirements.txt
+└── README.md</code></pre>
+<div class="callout callout-blue" style="margin-top:10px;font-size:.82rem;">💡 <b>Modern vs klasik:</b> folder <code>pages/</code> otomatis membuat daftar halaman; <code>st.navigation</code> memberi kontrol penuh atas label, ikon, urutan, dan <b>URL tiap halaman</b>.</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 18: STUDI KASUS -->
+<div class="slide">
+<div class="slide-tag">🛍️ Studi Kasus</div>
+<h1 class="slide-title anim">Nusantara Retail</h1>
+<h2 class="slide-subtitle anim">Dataset simulasi <b>4.964 transaksi</b> ritel 2025 — 8 kota, 3 kanal, 5 kategori, 20 SKU.</h2>
+<div class="grid-2 anim" style="gap:20px;align-items:start;">
+<div>
+<div class="shot-frame"><img src="/Perkuliahan/img/visualisasi-data/p13/ringkasan.png" alt="Halaman Ringkasan Eksekutif dashboard Nusantara Retail"></div>
+<div class="shot-cap">Halaman 1 — Ringkasan Eksekutif: filter sidebar, 5 KPI + delta, 4 tab, unduh CSV, snapshot KPI.</div>
+</div>
+<div>
+<div class="card-box compact-card" style="border-left:4px solid #0284c7;"><div class="card-title">📊 Halaman 1 · Ringkasan Eksekutif</div><div class="card-desc">Filter periode/kota/kanal/kategori, toggle status, <b>5 KPI</b> dengan pembanding periode sebelumnya, tab Tren · Kategori &amp; Produk · Kanal · Data.</div></div>
+<div class="card-box compact-card" style="margin-top:8px;border-left:4px solid #9333ea;"><div class="card-title">📈 Halaman 2 · Analitik Produk</div><div class="card-desc">Slider top-N, pilihan metrik, scatter volume vs pendapatan, tabel keputusan dengan <code>ProgressColumn</code>.</div></div>
+<div class="card-box compact-card" style="margin-top:8px;border-left:4px solid #059669;"><div class="card-title">🧪 Halaman 3 · Kualitas Data</div><div class="card-desc">7 duplikat · 9 kota kosong · 6 kanal kosong · 5 diskon kosong · 4 outlier 60 unit · form catatan audit.</div></div>
+<div class="callout callout-green" style="margin-top:10px;font-size:.82rem;line-height:1.55;">✅ Semua data adalah <b>simulasi</b> — tanpa data pelanggan nyata. Masalah data sengaja ditanam untuk latihan audit.</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 19: TAMPILAN APLIKASI -->
+<div class="slide">
+<div class="slide-tag">🖼️ Hasil Aplikasi</div>
+<h1 class="slide-title anim">Tampilan Aplikasi yang Berjalan</h1>
+<h2 class="slide-subtitle anim">Tangkapan layar asli hasil menjalankan proyek — bukan mockup.</h2>
+<div class="grid-2 anim" style="gap:20px;align-items:start;">
+<div>
+<div class="shot-frame"><img src="/Perkuliahan/img/visualisasi-data/p13/analitik-produk.png" alt="Halaman Analitik Produk"></div>
+<div class="shot-cap">Halaman Analitik Produk — slider top-N, scatter volume vs pendapatan, tabel keputusan.</div>
+</div>
+<div>
+<div class="shot-frame"><img src="/Perkuliahan/img/visualisasi-data/p13/kualitas-data.png" alt="Halaman Kualitas Data"></div>
+<div class="shot-cap">Halaman Kualitas Data — ringkasan temuan, sel kosong per kolom, dan pendukung keputusan pembersihan.</div>
+</div>
+</div>
+<div class="callout callout-blue anim" style="margin-top:10px;font-size:.82rem;">🔍 Semua angka dihitung dari dataset yang sudah difilter: ubah filter di sidebar, maka KPI, grafik, tabel, dan CSV ikut berubah — bukan angka hardcode.</div>
+</div>
+
+<!-- SLIDE 20: ETIKA & RESPONSIBILITAS -->
+<div class="slide">
+<div class="slide-tag">🛡️ Tanggung Jawab</div>
+<h1 class="slide-title anim">Dashboard yang Bertanggung Jawab</h1>
+<h2 class="slide-subtitle anim" style="margin-bottom:8px;">Tujuh area yang membedakan dashboard profesional dari sekadar tampilan menarik:</h2>
+<div class="grid-3 anim" style="gap:12px;margin-top:8px;">
+<div class="card-box compact-card" style="border-top:3px solid #0284c7;"><div class="card-title">⚡ Performa</div><div class="card-desc">Cache data berat, filter sebelum agregasi. <b>Anti:</b> baca ulang CSV tiap rerun.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #0284c7;"><div class="card-title">📊 Kejujuran Visual</div><div class="card-desc">Bar mulai dari 0, sebut satuan &amp; pembanding. <b>Anti:</b> potong sumbu untuk drama.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #9333ea;"><div class="card-title">♿ Aksesibilitas</div><div class="card-desc">Kontras cukup, jangan andalkan warna saja, judul bermakna.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #9333ea;"><div class="card-title">🗣️ Bahasa</div><div class="card-desc">Istilah konsisten: "pendapatan" di semua tempat — jangan campur revenue/omzet.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #059669;"><div class="card-title">🔒 Privasi &amp; Etika</div><div class="card-desc">Data sintetis/agregat, tanpa PII, minimalisasi data, sebut keterbatasan.</div></div>
+<div class="card-box compact-card" style="border-top:3px solid #059669;"><div class="card-title">🛡️ Keamanan</div><div class="card-desc">Rahasia di <code>st.secrets</code> / environment; <code>.gitignore</code> wajib. Jangan taruh API key di kode.</div></div>
+</div>
+<div class="callout callout-red anim" style="margin-top:10px;font-size:.82rem;">🚫 <b>Jangan pernah tampil di dashboard publik:</b> kredensial database, API key, token akses, NIK/email/nomor HP pelanggan, atau data keuangan rahasia. Pesan error &amp; tabel debug juga bisa bocor tanpa disadari.</div>
+</div>
+
+<!-- SLIDE 21: DEPLOY -->
+<div class="slide">
+<div class="slide-tag">🚀 Deployment</div>
+<h1 class="slide-title anim">Deploy &amp; Bagikan</h1>
+<h2 class="slide-subtitle anim">Dari <code>localhost</code> ke tautan yang bisa dibuka siapa saja.</h2>
+<div class="grid-2 anim" style="gap:20px;">
+<div class="steps compact-steps">
+<div class="step"><div class="no">1</div><div class="txt"><b>GitHub publik</b><p>Pastikan <code>.venv/</code>, <code>__pycache__/</code>, dan <code>.streamlit/secrets.toml</code> masuk <code>.gitignore</code>.</p></div></div>
+<div class="step"><div class="no">2</div><div class="txt"><b>Siapkan dependency</b><p><code>requirements.txt</code> memakai rentang versi; tentukan path <code>app.py</code>.</p></div></div>
+<div class="step"><div class="no">3</div><div class="txt"><b>share.streamlit.io</b><p>Hubungkan GitHub → pilih repo &amp; branch → isi <i>Main file path</i> → <b>Deploy</b>.</p></div></div>
+<div class="step"><div class="no">4</div><div class="txt"><b>Uji &amp; bagikan</b><p>Coba filter ekstrem (kosong, 1 hari, semua kota) — pastikan pesan ramah, bukan traceback.</p></div></div>
+</div>
+<div>
+<pre class="compact" style="margin-top:0;"><code><span class="code-comment"># .streamlit/secrets.toml — JANGAN di-commit</span>
+[database]
+url = <span class="code-str">"postgresql://user:password@host:5432/db"</span>
+
+<span class="code-comment"># kode aplikasi — baca lewat st.secrets</span>
+<span class="code-func">@st.cache_resource</span>
+<span class="code-keyword">def</span> <span class="code-func">get_koneksi</span>():
+    <span class="code-keyword">return</span> <span class="code-func">buat_koneksi</span>(st.secrets[<span class="code-str">"database"</span>][<span class="code-str">"url"</span>])</code></pre>
+<div class="callout callout-blue" style="margin-top:10px;font-size:.82rem;">✅ <b>Checklist sebelum berbagi:</b> jalankan dari folder bersih · tidak ada kredensial/PII · filter ekstrem aman · data di-cache &amp; responsif · README lengkap.</div>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 22: HANDS-ON -->
+<div class="slide">
+<div class="slide-tag">💻 Praktikum &amp; Tugas</div>
+<h1 class="slide-title anim">Lab &amp; Tugas Pertemuan 13</h1>
+<h2 class="slide-subtitle anim">Belajar dengan mengubah dan memperluas proyek yang sudah berjalan.</h2>
+<div class="grid-2 anim" style="gap:20px;align-items:start;">
+<ul class="check-list compact-list" style="margin-top:0;">
+<li><span>1️⃣</span><b>Jalankan &amp; baca proyek</b> — 5 pertanyaan reflektif: cache, status pesanan, periode pembanding, aturan diskon, refresh.</li>
+<li><span>2️⃣</span><b>Filter metode bayar</b> — tambah multiselect &amp; parameter di <code>apply_filters()</code>; pastikan <code>df_prev</code> ikut terfilter.</li>
+<li><span>3️⃣</span><b>Halaman sebaran kota</b> — buat <code>views/sebaran_kota.py</code>, daftarkan lewat <code>st.Page</code>.</li>
+<li><span>4️⃣</span><b>Form filter lanjutan</b> — <code>st.form</code> di sidebar + simpan pilihan di <code>st.session_state</code>.</li>
+<li><span>5️⃣</span><b>Deploy &amp; uji checklist</b> — kirim URL hasil deploy.</li>
+</ul>
+<div>
+<div class="card-box compact-card" style="border-left:4px solid #0284c7;"><div class="card-title">📝 Tugas (3–4 orang)</div><div class="card-desc">Dashboard multipage tema bebas: ≥ 3 halaman, ≥ 4 KPI, ≥ 2 grafik Plotly, <code>cache_data</code>, <code>session_state</code>, form, tanpa kredensial/PII + deploy live.</div></div>
+<table class="custom-table tight-table" style="margin-top:8px;">
+<thead><tr><th>Kriteria</th><th style="width:52px;">Bobot</th></tr></thead>
+<tbody>
+<tr><td>Fungsionalitas &amp; multipage</td><td>25</td></tr>
+<tr><td>Pemahaman reaktif &amp; caching</td><td>20</td></tr>
+<tr><td>Kualitas visualisasi</td><td>20</td></tr>
+<tr><td>Struktur kode &amp; README</td><td>15</td></tr>
+<tr><td>Aksesibilitas, etika &amp; keamanan</td><td>10</td></tr>
+<tr><td>Deploy &amp; kelengkapan</td><td>10</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- SLIDE 23: KUIS -->
+<div class="slide">
+<div class="slide-tag">🎮 Refleksi Kritis</div>
+<h1 class="slide-title anim">Kuis Kilat 3 Menit</h1>
+<h2 class="slide-subtitle anim">Jawab dulu, lalu klik untuk membuka jawaban:</h2>
+<details class="quiz anim"><summary>❓ 1. Mengapa spinner <i>"Memuat dataset..."</i> tidak muncul lagi setelah filter diubah?</summary><div class="answer">✅ Karena <code>load_raw()</code> dibungkus <code>@st.cache_data</code>. Argumen <code>path</code> tidak berubah, sehingga DataFrame diambil dari cache — CSV tidak dibaca ulang.</div></details>
+<details class="quiz anim"><summary>❓ 2. Apa beda <code>@st.cache_data</code> dan <code>@st.cache_resource</code>?</summary><div class="answer">✅ <b>cache_data</b> menyalin hasil ke setiap pemanggil (aman dimodifikasi) — untuk DataFrame, dict, JSON. <b>cache_resource</b> mengembalikan objek yang sama (shared) — untuk koneksi database, model ML, session.</div></details>
+<details class="quiz anim"><summary>❓ 3. Apa yang terjadi pada <code>session_state</code> setelah refresh penuh? Bagaimana memberi nilai awal dengan aman?</summary><div class="answer">✅ Refresh penuh membuat sesi baru sehingga <code>session_state</code> kosong. Gunakan <code>setdefault()</code> atau <code>.get(..., default)</code> agar nilai awal tidak menimpa data yang sudah tersimpan antar-rerun.</div></details>
+</div>
+
+<!-- SLIDE 24: PENUTUP -->
+<div class="slide cover-slide">
+<div class="hero-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<div style="position:relative">
+<span class="cover-badge">✅ RANGKUMAN &amp; TINDAK LANJUT</span>
+<h1 class="slide-title anim" style="font-size:2.5rem;">Terima Kasih &amp; Selamat Belajar!</h1>
+<h2 class="slide-subtitle anim" style="max-width:800px;margin:0 auto 12px auto;">Dashboard yang baik bukan yang paling banyak grafiknya, tetapi yang membuat keputusan paling jelas dan dapat dipertanggungjawabkan.</h2>
+<div class="stat-row anim" style="max-width:780px;margin:16px auto 0 auto;">
+<div class="stat"><b>💻 Praktikum 13</b><small>Nusantara Retail · Streamlit</small></div>
+<div class="stat"><b>📖 Modul 13</b><small>Dashboard Interaktif</small></div>
+<div class="stat"><b>📧 Dosen</b><small>mahendar@uui.ac.id</small></div>
+</div>
+<div class="avatar-box anim" style="margin-top:18px;"><div class="avatar-img">MD</div><div class="author-info"><div class="author-name">Mahendar Dwi Payana, S.ST., M.T.</div><div class="author-role">Program Studi S1 Informatika • Universitas Ubudiyah Indonesia</div></div></div>
+</div>
+<div class="slide-num">24 / 24</div>
+</div>
+</main>
+
+<!-- Floating Narration & Captions Drawer -->
+<div class="narration-drawer" id="narrationDrawer">
+  <div class="drawer-top">
+    <div class="lecturer-badge">
+      <span>🎙️ AUDIO LECTURE</span>
+      <b>Penjelasan Dosen (Suara AI — Pak Mahendar)</b>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer()" title="Tutup Panel Narasi (C)">✕</button>
+  </div>
+  <div class="caption-text" id="captionText">Memuat transkrip narasi slide...</div>
+  <div class="audio-controls-row">
+    <button class="btn-play-pause" id="btnDrawerPlayPause" onclick="toggleAudio()">▶</button>
+    <input type="range" class="audio-scrub" id="audioScrubber" min="0" max="100" value="0" oninput="scrubAudio(this.value)">
+    <span class="audio-time" id="audioTimeDisplay">00:00 / 00:00</span>
+  </div>
+</div>
+<audio id="slideAudioPlayer" preload="auto"></audio>
+
+<footer>
+<div class="key-hint">Navigasi: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> • Fullscreen: <kbd>F</kbd> • Narasi: <kbd>P</kbd>/<kbd>S</kbd> • Captions: <kbd>C</kbd> • Auto: <kbd>A</kbd></div>
+<div class="progress-container">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+<div class="nav-buttons">
+<button class="btn-nav secondary" id="btnPrev" onclick="prevSlide()" disabled>&larr; Sebelumnya</button>
+<button class="btn-nav" id="btnNext" onclick="nextSlide()">Selanjutnya &rarr;</button>
+</div>
+</footer>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+const progressBar = document.getElementById('progressBar');
+const slideIndicator = document.getElementById('slideIndicator');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+let timerSeconds = 0;
+let timerRunning = true;
+let timerInterval = null;
+const timerEl = document.getElementById('presentationTimer');
+function formatTimer(sec){const m=Math.floor(sec/60).toString().padStart(2,'0');const s=(sec%60).toString().padStart(2,'0');return '⏱️ '+m+':'+s}
+function startTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=setInterval(()=>{if(timerRunning){timerSeconds++;timerEl.textContent=formatTimer(timerSeconds)}},1000)}
+function toggleTimer(){timerRunning=!timerRunning;timerEl.classList.toggle('paused',!timerRunning)}
+function resetTimer(){timerSeconds=0;timerRunning=true;timerEl.classList.remove('paused');timerEl.textContent=formatTimer(0)}
+timerEl.addEventListener('click',toggleTimer);
+timerEl.addEventListener('dblclick',resetTimer);
+document.querySelectorAll('.slide').forEach(s=>{const w=document.createElement('img');w.src='/Perkuliahan/uuilogo.png';w.alt='';w.setAttribute('aria-hidden','true');w.className='slide-watermark';w.onerror=()=>w.remove();s.appendChild(w)});
+function updateSlide(){
+  slides.forEach((s,idx)=>{s.classList.remove('active');if(idx===currentSlide){s.classList.add('active');void s.offsetWidth;}});
+  progressBar.style.width=((currentSlide+1)/totalSlides*100)+'%';
+  slideIndicator.textContent='SLIDE '+(currentSlide+1)+' / '+totalSlides;
+  btnPrev.disabled=currentSlide===0;
+  btnNext.disabled=currentSlide===totalSlides-1;
+}
+function nextSlide(){if(currentSlide<totalSlides-1){currentSlide++;updateSlide()}}
+function prevSlide(){if(currentSlide>0){currentSlide--;updateSlide()}}
+function toggleFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen().catch(()=>{})}else{document.exitFullscreen().catch(()=>{})}}
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();nextSlide()}
+  else if(e.key==='ArrowLeft'||e.key==='Backspace'){e.preventDefault();prevSlide()}
+  else if(e.key==='Home'){e.preventDefault();currentSlide=0;updateSlide()}
+  else if(e.key==='End'){e.preventDefault();currentSlide=totalSlides-1;updateSlide()}
+  else if(e.key==='f'||e.key==='F'){toggleFullscreen()}
+  else if(e.key==='t'||e.key==='T'){toggleTimer()}
+  else if(e.key==='r'||e.key==='R'){resetTimer()}
+  else if(e.key==='p'||e.key==='P'||e.key==='s'||e.key==='S'){e.preventDefault();toggleAudio()}
+  else if(e.key==='c'||e.key==='C'){e.preventDefault();toggleCaptions()}
+  else if(e.key==='a'||e.key==='A'){chkAutoplay.checked=!chkAutoplay.checked}
+});
+let touchStartX=0;
+document.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX});
+document.addEventListener('touchend',e=>{const diff=e.changedTouches[0].clientX-touchStartX;if(diff>50)prevSlide();else if(diff<-50)nextSlide()});
+const audioTranscripts=["Selamat datang rekan-rekan mahasiswa pada pertemuan ketiga belas mata kuliah Visualisasi Data IFR309. Hari ini kita akan membangun dashboard analitik interaktif dengan Streamlit. Jika pada pertemuan sebelumnya grafik kita tersimpan sebagai gambar atau berkas HTML, kini skrip Python yang sama akan hidup menjadi aplikasi web: pengguna bisa memilih filter, menggeser periode, dan grafik langsung berubah. Kita tidak berhenti pada grafik bisa tampil, tetapi memahami cara kerja aplikasi, mengelola performa, dan menyajikan data secara bertanggung jawab. Mari kita mulai.", "Pada pertemuan ini ada lima capaian pembelajaran. Pertama, memahami model eksekusi reaktif dan memanfaatkan session state. Kedua, memilih cache data atau cache resource secara tepat. Ketiga, merancang tata letak dashboard dengan sidebar, columns, tabs, metric, dan form. Keempat, mengintegrasikan grafik interaktif Plotly serta tabel dinamis. Dan kelima, menyusun aplikasi multipage yang terstruktur, aman, dan siap dideploy. Alur kita dimulai dari konsep inti, lalu komponen tampilan, lalu membedah studi kasus Nusantara Retail.", "Mari kita mulai dari bagian pertama, model eksekusi reaktif. Inilah konsep yang paling sering disalahpahami pemula, tetapi kalau kita mengerti, semua perilaku Streamlit menjadi masuk akal.", "Bayangkan pengguna menggeser slider atau memilih kategori. Streamlit tidak memanggil satu fungsi saja, melainkan menjalankan ulang seluruh script dari atas ke bawah. Variabel Python biasa seperti daftar kosong akan dibuat ulang setiap saat. Sebaliknya, nilai widget bertahan otomatis selama key-nya sama, nilai yang kita simpan di session state juga bertahan, dan fungsi yang dibungkus cache tidak dihitung ulang. Karena itu, efek samping seperti menulis file atau memanggil API berbayar tidak boleh diletakkan di luar tombol atau event.", "Session state adalah kamus khusus per sesi browser. Gunakan setdefault saat mengisi nilai awal, bukan tanda sama dengan, agar riwayat yang sudah tersimpan tidak tertimpa setiap rerun. Di proyek kita, tombol simpan snapshot menambah data ke daftar di session state, lalu tabel riwayat menempel meskipun filter diubah. Ingat dua batasnya: session state terikat pada tab browser, jadi refresh penuh atau membuka tab baru akan mengosongkannya. Dan jangan pernah menyimpan data berukuran besar di sini, karena setiap pengguna punya salinannya sendiri. Data besar cukup ditaruh di cache.", "Selanjutnya bagian kedua, caching. Komputasi yang mahal cukup dilakukan sekali, lalu hasilnya dipakai berkali-kali.", "Streamlit menyediakan dua dekorator cache. Cache data cocok untuk DataFrame, array, atau hasil JSON. Setiap pemanggil menerima salinan, jadi aman dimodifikasi. Di proyek kita, fungsi load raw membungkus pembacaan CSV dengan cache data, sehingga file hanya dibaca sekali per proses. Sebaliknya, cache resource cocok untuk objek yang memang harus dipakai bersama, seperti koneksi database atau model machine learning. Objek ini tidak disalin dan tidak boleh dimutasi sembarangan. Ciri mudahnya: data untuk cache data, resource untuk cache resource.", "Agar cache benar-benar membantu, ada beberapa aturan. Pastikan semua variabel yang memengaruhi hasil masuk sebagai argumen fungsi, karena kunci cache dibentuk dari argumen dan isi fungsi. Ingat bahwa hasil cache data adalah salinan, jadi memutasi hasilnya tidak mengubah cache. Untuk data yang sering berubah, gunakan ttl untuk membatasi umur cache, dan panggil clear setelah ada data baru. Terakhir, jangan pernah menyimpan rahasia atau data spesifik pengguna di cache, karena cache dipakai bersama oleh semua sesi. Cara mudah menguji: nyalakan show spinner. Jika spinner tidak muncul lagi saat filter diubah, berarti cache bekerja.", "Masuk ke bagian ketiga, tata letak dan komponen antarmuka. Dashboard yang baik punya hierarki yang jelas: filter di satu tempat, angka kunci di atas, detail di bawah, dan ekspor mudah ditemukan.", "Streamlit menyediakan blok bangunan yang tinggal dirangkai. Sidebar untuk filter dan navigasi. Columns untuk menata kartu atau grafik berdampingan, maksimal tiga sampai lima kolom. Metric untuk angka kunci beserta delta. Tabs untuk memisahkan topik analisis, tetapi ingat semua tab tetap dieksekusi. Container dengan border untuk membungkus kartu KPI atau form. Expander untuk detail opsional seperti metodologi. Form untuk mengelompokkan input agar hanya satu rerun saat tombol submit ditekan. Popover untuk aksi ringkas, dan navigation untuk berpindah halaman.", "Kartu KPI hanya jujur jika deltanya punya pembanding yang setara. Fungsi previous period menghitung rentang dengan panjang hari yang sama, tepat sebelum periode aktif. Di proyek kita, semester dua dua ribu dua puluh lima dibandingkan dengan semester satu dua ribu dua puluh lima. Perhatikan tiga detail yang sering terlewat. Pertama, margin dibandingkan dalam poin persentase, bukan persen relatif. Kedua, jika data pembanding tidak tersedia, kirim nilai None, jangan string tanda pisah, karena Streamlit akan menampilkan panah yang menyesatkan. Ketiga, jangan pernah menulis delta secara manual, hitung dari data.", "Form mengumpulkan beberapa widget dan hanya memicu rerun ketika tombol submit ditekan. Di halaman kualitas data, form audit berisi input temuan, pemilih tingkat, dan tombol simpan. Selama pengguna mengetik, tidak ada rerun; catatan baru diproses setelah tombol diklik, lalu hasilnya disimpan ke session state. Kapan memakai form? Untuk input yang harus lengkap sebelum diproses, seperti catatan audit, survei, atau filter lanjutan yang berat. Sebaliknya, filter eksploratif seperti multiselect dan tanggal lebih nyaman tanpa form, karena pengguna ingin grafik langsung berubah.", "Masuk ke bagian keempat, grafik interaktif dan tabel data. Menempelkan grafik saja tidak cukup: gaya harus konsisten, judul menyampaikan pesan, format angka benar, dan ekspor sesuai dengan yang tampil di layar.", "Daripada menyalin pengaturan layout di setiap grafik, pusatkan gaya pada satu fungsi pembantu. Prinsipnya, satu palet untuk satu makna, judul yang menyatakan isi bukan sekadar grafik satu, legenda yang konsisten agar tidak menabrak data, sumbu yang menyebut satuan, dan lebar grafik mengikuti kolom. Pilihan jenis grafik juga harus menjawab pertanyaan analitis. Garis dengan rata-rata bergerak untuk tren, batang horizontal untuk peringkat, treemap untuk hierarki kategori ke produk, donut untuk komposisi beberapa kategori, scatter untuk dua metrik, dan box plot untuk melihat outlier. Di Streamlit, gunakan width stretch agar grafik responsif.", "Tabel di Streamlit dapat diformat lewat column config tanpa mengubah data aslinya. Format angka mengikuti aturan sprintf: Rp persen koma d untuk rupiah dengan pemisah ribuan, dan persen titik satu f persen untuk persentase. Ada juga date column untuk tanggal dan progress column untuk menampilkan batang persentase. Jangan lupa tombol unduh CSV. Yang diunduh harus dataframe yang sama dengan yang ditampilkan pengguna, sudah terfilter dan sudah disaring status pesanannya. Mengekspor data mentah yang masih berisi pesanan batal atau refund akan membingungkan penerima laporan.", "Sekarang bagian kelima, menggabungkan semuanya dalam aplikasi multipage dan studi kasus Nusantara Retail.", "Untuk aplikasi multipage ada dua pendekatan: folder pages yang klasik, atau st.navigation yang modern. Kita memakai st.navigation karena label, ikon, dan urutan halaman dikendalikan dari kode di satu berkas app dot py. Setiap halaman menjadi URL sendiri sehingga bisa ditautkan langsung. Struktur proyek pun rapi: folder views untuk tampilan, utils untuk logika data, grafik, dan format; data untuk dataset; scripts untuk generator; dan config untuk tema. Pemisahan ini membuat fungsi data seperti apply filters dan ringkasan mudah diuji tanpa menjalankan Streamlit.", "Proyek praktikum kita adalah dashboard Nusantara Retail dengan dataset simulasi empat ribu sembilan ratus enam puluh empat transaksi tahun dua ribu dua puluh lima. Ada tiga halaman. Halaman ringkasan eksekutif berisi filter di sidebar, lima kartu KPI dengan delta terhadap periode pembanding, empat tab untuk tren, kategori, kanal, dan tabel data, tombol unduh CSV, serta snapshot KPI di session state. Halaman analitik produk berisi slider jumlah produk teratas, scatter volume versus pendapatan, dan tabel keputusan. Halaman kualitas data mengaudit masalah data: tujuh duplikat, sel kosong, dan empat pesanan berjumlah enam puluh unit. Semua data adalah simulasi, tidak ada data pelanggan nyata.", "Perhatikan dua tampilan berikut. Di halaman analitik produk, slider jumlah produk teratas dan pilihan metrik tersimpan otomatis di session state, sementara scatter plot membantu kita menemukan produk bintang, yaitu produk dengan volume tinggi sekaligus pendapatan tinggi. Di halaman kualitas data, kita melihat ringkasan temuan, tabel sel kosong per kolom, dan grafik pendukung. Aturan validitas mendeteksi diskon yang kosong, dan form catatan audit menyimpan temuan ke session state. Semua angka di layar dihitung dari dataset yang sudah difilter, bukan hardcode.", "Dashboard memindahkan data ke layar banyak orang, jadi tanggung jawabnya besar. Tujuh area perlu diperiksa. Performa: cache data berat dan filter sebelum agregasi. Kejujuran visual: untuk grafik batang sumbu Y harus mulai dari nol, sebut satuan dan pembanding, jangan memotong sumbu hanya agar tren terlihat dramatis. Aksesibilitas: kontras cukup dan jangan mengandalkan warna saja. Bahasa: konsisten memakai istilah pendapatan. Privasi dan etika: tampilkan data agregat atau sintetis, tanpa data pribadi. Keamanan: rahasia disimpan di st.secrets dan jangan masuk repositori. Kondisi kosong: beri pesan yang jelas dan saran tindakan. Jangan pernah menampilkan kredensial atau data pribadi di dashboard publik.", "Untuk membagikan dashboard, dorong proyek ke repositori GitHub publik. Pastikan folder virtual environment, berkas rahasia, dan secrets toml masuk gitignore. Periksa requirements txt sudah lengkap dan tentukan path app dot py. Lalu buka share dot streamlit dot io, hubungkan akun GitHub, pilih repositori dan branch, isi main file path, dan klik deploy. Sebelum membagikan tautan, uji aplikasi dari folder bersih setelah memasang dependensi. Coba filter ekstrem seperti semua multiselect kosong atau periode satu hari, pastikan tidak muncul error. Di kode, baca rahasia lewat st.secrets, jangan tulis kredensial di app dot py.", "Praktikum pertemuan ini bertahap. Lab pertama menjalankan proyek dan menjawab lima pertanyaan reflektif tentang cache, status pesanan, periode pembanding, dan form. Lab kedua menambah filter metode pembayaran, termasuk memastikan periode pembanding ikut terfilter. Lab ketiga membuat halaman baru sebaran per kota dan mendaftarkannya di navigasi. Lab keempat membuat form filter lanjutan di sidebar dan menyimpan pilihannya di session state. Lab kelima deploy dan uji checklist. Untuk tugas, bangun dashboard multipage bertema bebas minimal tiga halaman, empat KPI, dua grafik Plotly, memakai cache data, session state, dan form, tanpa kredensial atau data pribadi, lalu kirim tautan repositori dan aplikasi live.", "Mari kita uji pemahaman dengan tiga pertanyaan. Pertama, mengapa spinner pemuatan dataset tidak muncul lagi setelah filter diubah? Kedua, apa beda cache data dan cache resource? Ketiga, apa yang terjadi pada session state setelah refresh penuh, dan bagaimana cara aman memberi nilai awal? Silakan pikirkan jawabannya, lalu klik setiap pertanyaan untuk memverifikasi.", "Demikian perkuliahan kita pada pertemuan ketiga belas. Kesimpulannya, Streamlit mengeksekusi ulang script di setiap interaksi, jadi pahami session state dan caching. Rancang tata letak yang punya hierarki, pilih grafik yang menjawab pertanyaan, dan sajikan angka secara jujur. Pisahkan logika data dari tampilan, lalu deploy dengan aman tanpa kredensial atau data pribadi. Proyek praktikum Nusantara Retail tersedia untuk dijalankan dan dikembangkan. Pada pertemuan keempat belas, kita akan mempelajari seni data storytelling. Terima kasih, selamat belajar, dan sukses selalu."];
+const audioPlayer=document.getElementById('slideAudioPlayer');
+const btnAudioToggle=document.getElementById('btnAudioToggle');
+const audioBtnLabel=document.getElementById('audioBtnLabel');
+const soundWaveIcon=document.getElementById('soundWaveIcon');
+const narrationDrawer=document.getElementById('narrationDrawer');
+const captionText=document.getElementById('captionText');
+const btnDrawerPlayPause=document.getElementById('btnDrawerPlayPause');
+const audioScrubber=document.getElementById('audioScrubber');
+const audioTimeDisplay=document.getElementById('audioTimeDisplay');
+const chkAutoplay=document.getElementById('chkAutoplay');
+const selAudioSpeed=document.getElementById('selAudioSpeed');
+let isAudioPlaying=false;
+let userClosedDrawer=false;
+let currentPlaybackRate=1.25;
+function getAudioUrl(i){const num=String(i+1).padStart(2,'0');return '/Perkuliahan/audio/visualisasi-data/m13/slide-'+num+'.mp3'}
+function formatAudioTime(sec){if(isNaN(sec))return '00:00';const m=Math.floor(sec/60).toString().padStart(2,'0');const s=Math.floor(sec%60).toString().padStart(2,'0');return m+':'+s}
+function loadSlideAudio(i,autoPlayIfEnabled=true){audioPlayer.src=getAudioUrl(i);audioPlayer.playbackRate=currentPlaybackRate;captionText.textContent=audioTranscripts[i]||'';audioScrubber.value=0;audioTimeDisplay.textContent='00:00 / 00:00';if(autoPlayIfEnabled&&(chkAutoplay.checked||isAudioPlaying)){playAudio()}else{pauseAudio()}}
+function playAudio(){audioPlayer.playbackRate=currentPlaybackRate;audioPlayer.play().then(()=>{isAudioPlaying=true;btnAudioToggle.classList.add('playing');soundWaveIcon.classList.remove('paused');audioBtnLabel.textContent='⏸️ Jeda Narasi';btnDrawerPlayPause.textContent='⏸';if(!userClosedDrawer)narrationDrawer.classList.add('open')}).catch(()=>{isAudioPlaying=false})}
+function pauseAudio(){audioPlayer.pause();isAudioPlaying=false;btnAudioToggle.classList.remove('playing');soundWaveIcon.classList.add('paused');audioBtnLabel.textContent='🎙️ Narasi Dosen';btnDrawerPlayPause.textContent='▶'}
+function toggleAudio(){if(isAudioPlaying){pauseAudio()}else{userClosedDrawer=false;playAudio()}}
+function closeDrawer(){narrationDrawer.classList.remove('open');userClosedDrawer=true}
+function toggleCaptions(){narrationDrawer.classList.toggle('open');userClosedDrawer=!narrationDrawer.classList.contains('open')}
+function changePlaybackRate(rate){currentPlaybackRate=parseFloat(rate);audioPlayer.playbackRate=currentPlaybackRate}
+function scrubAudio(pct){if(audioPlayer.duration){audioPlayer.currentTime=(pct/100)*audioPlayer.duration}}
+audioPlayer.addEventListener('timeupdate',()=>{if(audioPlayer.duration){audioScrubber.value=(audioPlayer.currentTime/audioPlayer.duration)*100;audioTimeDisplay.textContent=formatAudioTime(audioPlayer.currentTime)+' / '+formatAudioTime(audioPlayer.duration)}});
+audioPlayer.addEventListener('ended',()=>{pauseAudio()});
+const originalUpdateSlide=updateSlide;
+updateSlide=function(){originalUpdateSlide();loadSlideAudio(currentSlide,true)};
+updateSlide();
+startTimer();
+</script>
+</body>
+</html>

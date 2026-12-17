@@ -28,6 +28,12 @@ Jelajahi **8 tahap visualisasi model AI** dalam kanvas 3D isometrik: dari 64 dim
 [**Buka Kanvas 3D Minggu 12 →**](/visualisasi-data/canvas-minggu-12)
 :::
 
+::: tip 🛍️ Proyek Praktikum — Minggu 13: Dashboard Streamlit & Kualitas Data
+Jalankan dashboard multipage **Nusantara Retail** (Streamlit + Plotly) lengkap dengan filter, KPI periode pembanding, caching, `session_state`, form audit data, dan unduhan CSV. Lihat tangkapan layar hasil serta unduh ZIP proyeknya.
+
+[**Buka Modul & Hasil Proyek →**](/visualisasi-data/13-dashboard-streamlit) · [**⬇️ ZIP Praktikum 13**](/kode/visualisasi-data/pertemuan-13.zip)
+:::
+
 ---
 
 ## 🏛️ Identitas Mata Kuliah
