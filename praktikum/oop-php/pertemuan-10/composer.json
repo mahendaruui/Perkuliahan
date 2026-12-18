@@ -1,0 +1,22 @@
+{
+  "name": "uui/oop-php-p10-praktikum",
+  "description": "Contoh source code praktikum Minggu 10 OOP PHP 8+: Fail-Fast, Hierarki Throwable, try-catch-finally, Multi-Catch, Throw Expression, Custom Domain Exceptions, Chaining, dan Global Exception Handler.",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "scripts": {
+    "demo": "php demo.php",
+    "demo:perbankan": "php demo.php perbankan",
+    "demo:ekspresi": "php demo.php ekspresi",
+    "demo:chaining": "php demo.php chaining",
+    "demo:handler": "php demo.php handler",
+    "test": "php tests/run.php"
+  }
+}
