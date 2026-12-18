@@ -265,6 +265,7 @@ export default withMermaid(
             collapsed: false,
             items: [
               { text: 'Minggu 9 — Namespace & Composer', link: '/pemrograman-oop-php/namespace' },
+              { text: '💻 Praktikum 9 — Source Code', link: '/pemrograman-oop-php/praktikum-9' },
               { text: 'Minggu 10 — Exception Handling', link: '/pemrograman-oop-php/exception-handling' },
               { text: 'Minggu 11 — Collections & Array', link: '/pemrograman-oop-php/collection' },
               { text: '💻 Praktikum 11 — Source Code', link: '/pemrograman-oop-php/praktikum-11' },

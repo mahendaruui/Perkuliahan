@@ -1,0 +1,31 @@
+{
+  "name": "uui/oop-php-p9-praktikum",
+  "description": "Contoh source code praktikum Minggu 9 OOP PHP 8+: Namespace, Isolasi Name Collision, Aliasing (use/as), PSR-4 Autoloader, dan Konfigurasi Composer.",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/",
+      "Payment\\": "packages/payment/src/",
+      "Accounting\\": "packages/accounting/src/"
+    },
+    "files": [
+      "src/Helper/GlobalFunctions.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "demo": "php demo.php",
+    "demo:isolasi": "php demo.php isolasi",
+    "demo:psr4": "php demo.php psr4",
+    "demo:akademik": "php demo.php akademik",
+    "test": "php tests/run.php"
+  }
+}
