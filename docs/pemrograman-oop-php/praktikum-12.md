@@ -3,7 +3,7 @@
 Halaman ini merangkum **source code praktikum Minggu 12** untuk mata kuliah Pemrograman Berorientasi Objek (PHP 8+). Kode lengkap tersedia di repositori:
 
 ::: tip 💻 Source code praktikum
-[**⬇️ Unduh ZIP praktikum**](/Perkuliahan/kode/oop-php/pertemuan-12.zip) · [Lihat folder di GitHub →](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-12)
+[**⬇️ Unduh ZIP praktikum**](/kode/oop-php/pertemuan-12.zip) · [Lihat folder di GitHub →](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-12)
 :::
 
 Paket praktikum ini bersifat **runnable tanpa dependency**: cukup PHP 8.1+ (disarankan 8.3+ untuk `json_validate()`) dan terminal.
@@ -129,5 +129,5 @@ Tes mencakup antara lain:
 ## 🔗 Tautan
 
 - [Modul Minggu 12 — File Handling (I/O)](/pemrograman-oop-php/file-handling)
-- [Unduh ZIP praktikum](/Perkuliahan/kode/oop-php/pertemuan-12.zip)
+- [Unduh ZIP praktikum](/kode/oop-php/pertemuan-12.zip)
 - [Source code di GitHub](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-12)

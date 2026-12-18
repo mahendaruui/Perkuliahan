@@ -3,7 +3,7 @@
 Halaman ini merangkum **source code praktikum Minggu 10** untuk mata kuliah Pemrograman Berorientasi Objek (PHP 8+). Kode lengkap tersedia di repositori:
 
 ::: tip 📦 Source code praktikum
-[**⬇️ Unduh ZIP praktikum**](/Perkuliahan/kode/oop-php/pertemuan-10.zip) · [Lihat folder di GitHub →](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-10)
+[**⬇️ Unduh ZIP praktikum**](/kode/oop-php/pertemuan-10.zip) · [Lihat folder di GitHub →](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-10)
 :::
 
 Paket praktikum ini bersifat **runnable tanpa dependency**: cukup PHP 8.1+ dan terminal.
@@ -140,5 +140,5 @@ Tes mencakup antara lain:
 - [Modul Minggu 10 — Exception Handling](/pemrograman-oop-php/exception-handling)
 - [Kanvas Minggu 10 — Visualisasi Interaktif](/pemrograman-oop-php/canvas-minggu-10)
 - [Slide Pertemuan 10](/presentasi/pertemuan-10-exception-handling-php)
-- [Unduh ZIP praktikum](/Perkuliahan/kode/oop-php/pertemuan-10.zip)
+- [Unduh ZIP praktikum](/kode/oop-php/pertemuan-10.zip)
 - [Source code di GitHub](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-10)

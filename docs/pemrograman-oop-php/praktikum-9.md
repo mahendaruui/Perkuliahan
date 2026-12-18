@@ -3,7 +3,7 @@
 Halaman ini merangkum **source code praktikum Minggu 9** untuk mata kuliah Pemrograman Berorientasi Objek (PHP 8+). Kode lengkap tersedia di repositori:
 
 ::: tip 📦 Source code praktikum
-[**⬇️ Unduh ZIP praktikum**](/Perkuliahan/kode/oop-php/pertemuan-9.zip) · [Lihat folder di GitHub →](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-9)
+[**⬇️ Unduh ZIP praktikum**](/kode/oop-php/pertemuan-9.zip) · [Lihat folder di GitHub →](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-9)
 :::
 
 Paket praktikum ini bersifat **runnable tanpa dependency**: cukup PHP 8.1+ dan terminal (`composer.json` juga tersedia bila ingin menguji `composer dump-autoload -o`).
@@ -151,5 +151,5 @@ Tes mencakup antara lain:
 
 - [Modul Minggu 9 — Namespace & Composer](/pemrograman-oop-php/namespace)
 - [Slide Pertemuan 9](/presentasi/pertemuan-9-namespace-psr4-composer-php)
-- [Unduh ZIP praktikum](/Perkuliahan/kode/oop-php/pertemuan-9.zip)
+- [Unduh ZIP praktikum](/kode/oop-php/pertemuan-9.zip)
 - [Source code di GitHub](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-9)

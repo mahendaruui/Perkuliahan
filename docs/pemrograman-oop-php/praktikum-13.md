@@ -3,7 +3,7 @@
 Halaman ini merangkum **source code praktikum Minggu 13** untuk mata kuliah Pemrograman Berorientasi Objek (PHP 8+). Kode lengkap tersedia di repositori:
 
 ::: tip 💻 Source code praktikum
-[**⬇️ Unduh ZIP praktikum**](/Perkuliahan/kode/oop-php/pertemuan-13.zip) · [Lihat folder di GitHub →](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-13)
+[**⬇️ Unduh ZIP praktikum**](/kode/oop-php/pertemuan-13.zip) · [Lihat folder di GitHub →](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-13)
 :::
 
 Paket praktikum ini bersifat **runnable tanpa dependency**: cukup PHP 8.1+ dan terminal.
@@ -130,5 +130,5 @@ Tes mencakup validasi SRP, perhitungan strategi diskon OCP, substitusi ISP/LSP, 
 ## 🔗 Tautan
 
 - [Modul Minggu 13 — Dasar SOLID Principle](/pemrograman-oop-php/solid-principle)
-- [Unduh ZIP praktikum](/Perkuliahan/kode/oop-php/pertemuan-13.zip)
+- [Unduh ZIP praktikum](/kode/oop-php/pertemuan-13.zip)
 - [Source code di GitHub](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-13)

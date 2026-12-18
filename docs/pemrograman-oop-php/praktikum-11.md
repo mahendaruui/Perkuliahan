@@ -3,7 +3,7 @@
 Halaman ini merangkum **source code praktikum Minggu 11** untuk mata kuliah Pemrograman Berorientasi Objek (PHP 8+). Kode lengkap tersedia di repositori:
 
 ::: tip 📦 Source code praktikum
-[**⬇️ Unduh ZIP praktikum**](/Perkuliahan/kode/oop-php/pertemuan-11.zip) · [Lihat folder di GitHub →](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-11)
+[**⬇️ Unduh ZIP praktikum**](/kode/oop-php/pertemuan-11.zip) · [Lihat folder di GitHub →](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-11)
 :::
 
 Paket praktikum ini bersifat **runnable tanpa dependency**: cukup PHP 8.1+ dan terminal.
@@ -126,5 +126,5 @@ Tes mencakup antara lain:
 
 - [Modul Minggu 11 — Collections & Array](/pemrograman-oop-php/collection)
 - [Slide Pertemuan 11](/presentasi/pertemuan-11-php)
-- [Unduh ZIP praktikum](/Perkuliahan/kode/oop-php/pertemuan-11.zip)
+- [Unduh ZIP praktikum](/kode/oop-php/pertemuan-11.zip)
 - [Source code di GitHub](https://github.com/mahendaruui/Perkuliahan/tree/main/praktikum/oop-php/pertemuan-11)
