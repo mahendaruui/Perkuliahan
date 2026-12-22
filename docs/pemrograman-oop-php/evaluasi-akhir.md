@@ -1,5 +1,11 @@
 # Minggu 16: Ujian Akhir Semester (UAS) — Studi Kasus Simpel OOP PHP
 
+<div style="display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap;">
+  <a href="/Perkuliahan/pdf/UAS_OOP_PHP_Pertemuan_16.pdf" target="_blank" download style="background: #c41e22; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+    📄 Download Soal UAS (PDF)
+  </a>
+</div>
+
 ::: info 🎯 Informasi Evaluasi (Sub-CPMK 6)
 - **Mata Kuliah:** Pemrograman Berorientasi Objek (PHP 8+) — IFR 214
 - **Bobot Nilai:** 25% (UAS)
