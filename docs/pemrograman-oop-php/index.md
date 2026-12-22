@@ -47,4 +47,4 @@ Pelajari dasar object dan empat pilar OOP secara visual: dari `class` dan `objec
 - [Minggu 13: Prinsip Desain Perangkat Lunak SOLID di PHP 8+](/pemrograman-oop-php/solid-principle) — *Mitigasi software rot, bedah 5 pilar SOLID, dan Constructor Dependency Injection.*
 - [Minggu 14: Arsitektur Aplikasi Berorientasi Objek (Model-Service-Repository)](/pemrograman-oop-php/aplikasi-oop) — *Clean Architecture, 4 lapisan konsentris, Dependency Rule, dan studi kasus Perpustakaan.*
 - [Minggu 15: Capstone Mini Project — Sistem Point of Sale (POS) Terpadu](/pemrograman-oop-php/mini-project) — *Sintesis 14 bab materi, integrasi Strategy Pattern, keranjang First-Class, dan rubrik penilaian.*
-- [Minggu 16: Evaluasi Akhir Semester & Presentasi Proyek](/pemrograman-oop-php/evaluasi-akhir) — *Demonstrasi perangkat lunak, code review, dan laporan akhir capstone.*
+- [Minggu 16: Ujian Akhir Semester (UAS) — Studi Kasus Simpel OOP PHP](/pemrograman-oop-php/evaluasi-akhir) — *Studi kasus Sistem Kasir Mini "Kopi Kampus" untuk pemula, kerangka kode, dan rubrik penilaian.*
