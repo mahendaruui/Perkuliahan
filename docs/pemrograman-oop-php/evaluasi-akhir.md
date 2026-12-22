@@ -225,8 +225,8 @@ Total Bayar: Rp 55.000
 
 ---
 
-## 📦 Ketentuan Pengumpulan
+## 📦 Ketentuan Pengumpulan (EdLink)
 
-1. **Source Code:** Kumpulkan file `index.php` (atau link repository GitHub / arsip `.zip` bernama `UAS_OOP_NIM_Nama.zip`).
-2. **Screenshot Output:** Sertakan tangkapan layar terminal saat menjalankan `php index.php` (kondisi normal & kondisi error `try-catch`).
-3. **Demo Singkat (Opsional sesuai jadwal dosen):** Mahasiswa menjelaskan fungsi `extends`, `parent::__construct`, dan mengapa `Keranjang::tambah(Produk $item)` bisa menerima `Minuman` maupun `Makanan`.
+1. **Platform & Sifat:** Dikumpulkan secara **Individu** melalui **EdLink** pada menu **"Tugas - Sesi #16 (1)"**.
+2. **Batas Pengumpulan:** Paling lambat **31 Desember 2026, pukul 23:00 WIB** (maksimal ukuran file **20 MB**).
+3. **Berkas yang Diunggah:** Arsip `UAS_OOP_NIM_Nama.zip` (atau `.rar`) berisi file `index.php` serta **screenshot output terminal** saat menjalankan `php index.php` (kondisi normal & kondisi error `try-catch`).
