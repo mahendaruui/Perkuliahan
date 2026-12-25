@@ -1,5 +1,11 @@
 # 🎓 Modul 16: Evaluasi Akhir Semester (UAS)
 
+<div style="display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap;">
+  <a href="/Perkuliahan/pdf/UAS_Visualisasi_Data_Pertemuan_16.docx" download style="background: #c41e22; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+    📄 Download Soal UAS (DOCX)
+  </a>
+</div>
+
 ## 🎯 Sasaran Evaluasi Akhir
 Evaluasi Akhir Semester (UAS) merupakan puncak penilaian berbasis **Outcome-Based Education (OBE)** yang menguji pencapaian menyeluruh dari:
 * **CPMK 1:** Penguasaan teori psikologi persepsi visual, etika grafis Tufte, dan framework Tamara Munzner.
